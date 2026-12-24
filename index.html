@@ -129,6 +129,13 @@ body.dark .topbar{background:rgba(25,32,47,.93)}
 .conversation h3{font-weight:900}
 .pagination{display:flex;align-items:center;justify-content:center;gap:16px;padding:20px}
 .daily-trend-strip{border:1px solid #c39a5633}
+
+.word-main,.phrase-de,.bubble .de{color:var(--german)!important}
+.word-ar,.phrase-ar,.bubble small{color:var(--arabic)!important}
+.word-visual,.phrase-visual{background:linear-gradient(135deg,#efe4d0,#faf6ed)}
+.article.der{background:#48647c}.article.die{background:#b45a70}.article.das{background:#438772}
+.card-actions .mini{background:var(--surface)}
+.daily-trend-strip{margin:18px 0}
 </style>
 </head>
 <body>
@@ -594,6 +601,23 @@ function openLesson(id){
 }
 
 
+const verbInfo={
+"sein":{present:"ich bin · du bist · er ist · wir sind · ihr seid · sie sind",preterite:"war",perfect:"ist gewesen",kind:"غير منتظم"},
+"haben":{present:"ich habe · du hast · er hat · wir haben · ihr habt · sie haben",preterite:"hatte",perfect:"hat gehabt",kind:"غير منتظم"},
+"lernen":{present:"ich lerne · du lernst · er lernt · wir lernen · ihr lernt · sie lernen",preterite:"lernte",perfect:"hat gelernt",kind:"منتظم"},
+"sprechen":{present:"ich spreche · du sprichst · er spricht · wir sprechen · ihr sprecht · sie sprechen",preterite:"sprach",perfect:"hat gesprochen",kind:"غير منتظم"},
+"machen":{present:"ich mache · du machst · er macht · wir machen · ihr macht · sie machen",preterite:"machte",perfect:"hat gemacht",kind:"منتظم"},
+"fahren":{present:"ich fahre · du fährst · er fährt · wir fahren · ihr fahrt · sie fahren",preterite:"fuhr",perfect:"ist gefahren",kind:"غير منتظم"},
+"reparieren":{present:"ich repariere · du reparierst · er repariert · wir reparieren · ihr repariert · sie reparieren",preterite:"reparierte",perfect:"hat repariert",kind:"منتظم"},
+"vergleichen":{present:"ich vergleiche · du vergleichst · er vergleicht · wir vergleichen · ihr vergleicht · sie vergleichen",preterite:"verglich",perfect:"hat verglichen",kind:"غير منتظم"},
+"überprüfen":{present:"ich überprüfe · du überprüfst · er überprüft · wir überprüfen · ihr überprüft · sie überprüfen",preterite:"überprüfte",perfect:"hat überprüft",kind:"منتظم"},
+"vereinbaren":{present:"ich vereinbare · du vereinbarst · er vereinbart · wir vereinbaren · ihr vereinbart · sie vereinbaren",preterite:"vereinbarte",perfect:"hat vereinbart",kind:"منتظم"},
+"teilnehmen":{present:"ich nehme teil · du nimmst teil · er nimmt teil · wir nehmen teil · ihr nehmt teil · sie nehmen teil",preterite:"nahm teil",perfect:"hat teilgenommen",kind:"منفصل وغير منتظم"},
+"berücksichtigen":{present:"ich berücksichtige · du berücksichtigst · er berücksichtigt · wir berücksichtigen · ihr berücksichtigt · sie berücksichtigen",preterite:"berücksichtigte",perfect:"hat berücksichtigt",kind:"منتظم"},
+"ermöglichen":{present:"ich ermögliche · du ermöglichst · er ermöglicht · wir ermöglichen · ihr ermöglicht · sie ermöglichen",preterite:"ermöglichte",perfect:"hat ermöglicht",kind:"منتظم"},
+"vermeiden":{present:"ich vermeide · du vermeidest · er vermeidet · wir vermeiden · ihr vermeidet · sie vermeiden",preterite:"vermied",perfect:"hat vermieden",kind:"غير منتظم"},
+"zunehmen":{present:"ich nehme zu · du nimmst zu · er nimmt zu · wir nehmen zu · ihr nehmt zu · sie nehmen zu",preterite:"nahm zu",perfect:"hat zugenommen",kind:"منفصل وغير منتظم"}
+};
 function visualFor(topic,text){
  const map={"التحيات":"👋","أساسيات":"🔤","الأفعال":"🧩","المنزل":"🏠","السكن":"🏠","الأسرة":"👨‍👩‍👧","الطعام":"🍎","الدراسة":"📚","التعلم":"🧠","العمل":"💼","الصحة":"🩺","السفر":"🧳","المواصلات":"🚆","السيارات":"🚘","التكنولوجيا":"💻","التكنولوجيا والسيارات":"🚕","القانون والتكنولوجيا":"⚖️","التسوق":"🛍️","المطاعم":"🍽️","البيئة":"🌱","الأخبار":"📰","أكاديمي":"🎓","النقاش":"💬","التواصل":"🗣️","الحياة اليومية":"📅","الحياة في ألمانيا":"🇩🇪","المدينة":"🏙️","الملابس":"👕","الحيوانات":"🐾","الفنادق":"🏨"};
  return map[topic]||"🇩🇪";
@@ -606,8 +630,8 @@ function makePagination(containerId,page,total,size,kind){
  el.innerHTML='<div class="pagination"><button class="mini" data-page-kind="'+kind+'" data-page-number="'+Math.max(1,page-1)+'" '+(page<=1?'disabled':'')+'>السابق</button><span class="meta">صفحة '+page+' من '+pages+' · '+total+' عنصر</span><button class="mini" data-page-kind="'+kind+'" data-page-number="'+Math.min(pages,page+1)+'" '+(page>=pages?'disabled':'')+'>التالي</button></div>';
 }
 function wordCard(w){
- const key=w.de,fav=state.favorites.includes("w:"+key),rev=!!state.review["w:"+key],picture=w.visual||visualFor(w.topic,w.de);
- return '<article class="word-card"><div class="word-visual"><span class="visual-emoji">'+picture+'</span><span class="visual-caption">رسم توضيحي · '+w.topic+'</span></div><div class="word-card-body"><div class="word-head"><div><div class="word-main">'+w.de+'</div><div class="word-ar">'+w.ar+'</div></div>'+(w.article?'<span class="article '+w.article+'">'+w.article+'</span>':'<span class="pill">'+w.level+'</span>')+'</div><div class="meta">'+w.type+' · '+w.level+' · '+w.topic+(w.plural?' · الجمع: '+w.plural:'')+'</div><div class="example"><div class="de">'+w.ex+'</div><small>'+w.exar+'</small></div></div><div class="card-actions"><button class="mini" data-speak="'+w.de.replace(/"/g,'&quot;')+'">🔊 1x</button><button class="mini" data-speak-rate="'+w.de.replace(/"/g,'&quot;')+'" data-rate=".75">🐢 0.75x</button><button class="mini '+(fav?'saved':'')+'" data-fav-word="'+key+'">'+(fav?'★ محفوظ':'☆ المفضلة')+'</button><button class="mini '+(rev?'saved':'')+'" data-review-word="'+key+'">'+(rev?'✓ في المراجعة':'+ مراجعة')+'</button></div></article>';
+ const key=w.de,fav=state.favorites.includes("w:"+key),rev=!!state.review["w:"+key],picture=w.visual||visualFor(w.topic,w.de),verb=verbInfo[w.de];
+ return '<article class="word-card"><div class="word-visual"><span class="visual-emoji">'+picture+'</span><span class="visual-caption">رسم توضيحي · '+w.topic+'</span></div><div class="word-card-body"><div class="word-head"><div><div class="word-main">'+w.de+'</div><div class="word-ar">'+w.ar+'</div></div>'+(w.article?'<span class="article '+w.article+'">'+w.article+'</span>':'<span class="pill">'+w.level+'</span>')+'</div><div class="meta">'+w.type+' · '+w.level+' · '+w.topic+(w.plural?' · الجمع: '+w.plural:'')+'</div>'+(verb?'<div class="example"><small>تصريف الفعل · '+verb.kind+'</small><div class="de">Präsens: '+verb.present+'</div><small>Präteritum: '+verb.preterite+' · Perfekt: '+verb.perfect+'</small></div>':'')+'<div class="example"><div class="de">'+w.ex+'</div><small>'+w.exar+'</small></div></div><div class="card-actions"><button class="mini" data-speak="'+w.de.replace(/"/g,'&quot;')+'">🔊 1x</button><button class="mini" data-speak-rate="'+w.de.replace(/"/g,'&quot;')+'" data-rate=".75">🐢 0.75x</button><button class="mini '+(fav?'saved':'')+'" data-fav-word="'+key+'">'+(fav?'★ محفوظ':'☆ المفضلة')+'</button><button class="mini '+(rev?'saved':'')+'" data-review-word="'+key+'">'+(rev?'✓ في المراجعة':'+ مراجعة')+'</button></div></article>';
 }
 function renderWords(filterFav){
  if(typeof filterFav==="boolean")wordFilterFav=filterFav;
@@ -667,7 +691,7 @@ function speakDialogue(lines){
 function renderTrendContent(){
  const tw=document.getElementById("trendWords"),td=document.getElementById("trendDialogue");if(!tw||!td)return;
  const chosen=trendTerms;
- tw.innerHTML='<div class="word-grid">'+chosen.map(wordCard).join("")+'</div>';
+ tw.innerHTML=chosen.map(wordCard).join("");
  const dialogue=conversations.find(c=>c.topic.startsWith("موضوع الساعة"));
  if(!dialogue){td.innerHTML='<div class="empty">الحوار غير متاح حالياً.</div>';return}
  td.innerHTML=dialogue.lines.map((line,i)=>'<div class="bubble '+(i%2?'right':'')+'"><b>'+line[0]+'</b><div class="de">'+line[1]+'</div><small>'+line[2]+'</small><div class="card-actions"><button class="mini" data-speak="'+line[1].replace(/"/g,'&quot;')+'">🔊 استمع</button><button class="mini" data-speak-rate="'+line[1].replace(/"/g,'&quot;')+'" data-rate=".75">🐢 ببطء</button></div></div>').join("")+'<button class="btn primary" data-dialogue-all="'+conversations.indexOf(dialogue)+'">▶ استمع إلى الحوار كاملاً</button>';
