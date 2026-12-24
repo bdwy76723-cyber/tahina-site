@@ -10,11 +10,108 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+German:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f8fc;--surface:#fff;--surface2:#f0f2f8;--ink:#171c2e;--muted:#737b91;--line:#e6e9f1;--red:#d83b45;--red2:#ad2633;--gold:#e6ae45;--green:#15966c;--blue:#5269d8;--shadow:0 14px 40px rgba(28,37,66,.08);--radius:22px}
+:root{--bg:#faf7f2;--surface:#fffefa;--surface2:#f1eee7;--ink:#202b3d;--muted:#737d8c;--line:#e7e0d5;--red:#bf4b55;--red2:#9e3642;--gold:#c39a56;--green:#408b78;--blue:#48647c;--german:#b83e4b;--arabic:#263b57;--shadow:0 18px 44px rgba(31,43,61,.09);--radius:24px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;line-height:1.75}body.dark{--bg:#111522;--surface:#1b2132;--surface2:#242c40;--ink:#f4f6fc;--muted:#a7b0c5;--line:#30394f;--shadow:0 14px 40px rgba(0,0,0,.22)}button,input,select,textarea{font:inherit}button{cursor:pointer}.de,.german{font-family:"Noto Sans German",Manrope,sans-serif;direction:ltr;unicode-bidi:plaintext}.wrap{width:min(1240px,92%);margin:auto}.topbar{height:76px;position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.topin{height:100%;display:flex;align-items:center;gap:22px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);min-width:220px}.brandmark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#171717 0 33%,#d83b45 33% 66%,#e6ae45 66%);display:grid;place-items:center;color:#fff;font:800 16px Manrope;box-shadow:0 8px 18px #d83b4530}.brand strong{display:block;font-weight:900;font-size:15px;line-height:1.2}.brand small{color:var(--muted);font:600 10px Manrope;letter-spacing:1.5px}.nav{display:flex;gap:4px;align-items:center;flex:1;overflow:auto;scrollbar-width:none}.nav button{border:0;background:transparent;color:var(--muted);padding:9px 12px;border-radius:11px;white-space:nowrap;font-size:13px;font-weight:700}.nav button.active,.nav button:hover{background:var(--surface2);color:var(--red)}.actions{display:flex;gap:8px;align-items:center}.iconbtn{border:1px solid var(--line);background:var(--surface);width:40px;height:40px;border-radius:13px;color:var(--ink);font-size:17px}.mobilemenu{display:none}.hero{padding:56px 0 36px}.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:34px;align-items:center}.eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--red);font-size:12px;font-weight:800;background:#d83b4510;padding:7px 13px;border-radius:99px}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.22;margin:18px 0 14px;letter-spacing:-1.2px}.hero h1 span{color:var(--red)}.hero p{max-width:650px;color:var(--muted);font-size:16px}.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0}.btn{border:0;border-radius:14px;padding:12px 20px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}.primary{background:var(--red);color:white;box-shadow:0 9px 22px #d83b4530}.primary:hover{background:var(--red2);transform:translateY(-1px)}.secondary{background:var(--surface);color:var(--ink);border:1px solid var(--line)}.subtle{background:var(--surface2);color:var(--ink)}.hero-note{color:var(--muted);font-size:12px}.hero-art{background:linear-gradient(145deg,#1c2235,#343e5a);border-radius:30px;padding:26px;color:#fff;min-height:320px;position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;border:1px solid #ffffff22;width:330px;height:330px;top:-135px;left:-100px}.hero-art:after{width:240px;height:240px;top:auto;bottom:-120px;left:auto;right:-70px}.art-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}.art-pill{font-size:11px;border:1px solid #ffffff35;padding:6px 10px;border-radius:99px;color:#e7eaf6}.art-word{font:800 clamp(46px,7vw,76px) "Noto Sans German";margin:46px 0 0;direction:ltr;text-align:left;position:relative;z-index:1}.art-meaning{font-size:14px;color:#cbd1e4;text-align:left;direction:ltr;position:relative;z-index:1}.soundbig{margin-top:22px;border:0;background:#ffffff18;color:#fff;border-radius:14px;padding:11px 15px;display:flex;gap:10px;align-items:center;position:relative;z-index:1}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0 48px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 6px 16px #1a23400a}.stat b{display:block;font:800 26px Manrope;color:var(--ink)}.stat span{font-size:12px;color:var(--muted)}.stat i{font-style:normal;font-size:19px;float:left}.section{padding:34px 0 52px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}.kicker{font:800 11px Manrope;color:var(--red);letter-spacing:1.7px;text-transform:uppercase}.section-head h2{font-size:27px;margin:4px 0 0;line-height:1.3}.section-head p{margin:4px 0;color:var(--muted);font-size:13px}.textlink{color:var(--red);font-weight:800;text-decoration:none;font-size:13px}.level-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.level-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;transition:.2s;cursor:pointer}.level-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#d83b4560}.level-no{font:800 23px Manrope;color:var(--red)}.level-card h3{margin:3px 0;font-size:14px}.level-card p{margin:0;color:var(--muted);font-size:11px;min-height:38px}.progress{height:6px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:12px}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:99px}.level-bottom{display:flex;justify-content:space-between;margin-top:8px;color:var(--muted);font-size:10px}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:20px;display:flex;gap:15px;align-items:flex-start;cursor:pointer;transition:.2s}.feature:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.feature-ico{width:48px;height:48px;flex:0 0 48px;border-radius:15px;background:var(--surface2);display:grid;place-items:center;font-size:22px}.feature h3{font-size:15px;margin:1px 0 4px}.feature p{font-size:12px;color:var(--muted);margin:0}.content-layout{display:grid;grid-template-columns:1fr 280px;gap:18px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 6px 18px #1a234008}.panel h3{margin:0 0 12px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.field{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:11px 13px;color:var(--ink);outline:none;min-width:120px}.field:focus{border-color:var(--red)}.search{flex:1;min-width:200px}.word-grid,.phrase-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.word-card,.phrase-card{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:17px;position:relative}.word-head{display:flex;justify-content:space-between;gap:12px;align-items:start}.word-main{font:800 26px "Noto Sans German";direction:ltr;text-align:left}.article{font:800 12px Manrope;color:#fff;background:var(--blue);padding:4px 8px;border-radius:8px;display:inline-block;vertical-align:middle;margin-right:5px}.article.die{background:#ce5b81}.article.das{background:#15966c}.word-ar{font-size:14px;font-weight:800;margin:5px 0}.meta{font-size:11px;color:var(--muted)}.example{background:var(--surface2);border-radius:12px;padding:11px;margin-top:12px}.example .de{font-size:13px;font-weight:700}.example small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.card-actions{display:flex;gap:7px;margin-top:12px}.mini{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:7px 10px;font-size:11px;font-weight:700}.mini:hover,.mini.saved{color:var(--red);border-color:#d83b4560}.phrase-de{font:700 17px "Noto Sans German";direction:ltr;text-align:left}.phrase-ar{font-size:12px;color:var(--muted);margin-top:7px}.tag{display:inline-block;border-radius:99px;padding:3px 8px;background:var(--surface2);font-size:10px;color:var(--muted);margin:8px 4px 0 0}.lesson-list{display:grid;gap:10px}.lesson{display:flex;align-items:center;gap:12px;border:1px solid var(--line);padding:13px;border-radius:14px;background:var(--surface)}.lesson-no{width:35px;height:35px;border-radius:11px;background:var(--surface2);display:grid;place-items:center;font:800 13px Manrope;color:var(--red);flex-shrink:0}.lesson-info{flex:1}.lesson-info b{display:block;font-size:13px}.lesson-info small{color:var(--muted);font-size:11px}.lesson.done .lesson-no{background:#15966c;color:#fff}.grammar-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.grammar-card{padding:17px;border:1px solid var(--line);border-radius:16px;background:var(--surface);cursor:pointer}.grammar-card h3{margin:0 0 5px;font-size:15px}.grammar-card p{margin:0;color:var(--muted);font-size:12px}.grammar-detail{margin-top:14px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:18px}.grammar-detail table{width:100%;border-collapse:collapse;margin:13px 0;font-size:12px}.grammar-detail td,.grammar-detail th{border:1px solid var(--line);padding:8px;text-align:center}.grammar-detail th{background:var(--surface2)}.conversation{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface);margin-bottom:12px}.conversation h3{margin:0;padding:15px;background:var(--surface2);font-size:14px}.dialogue{padding:15px;display:grid;gap:10px}.bubble{max-width:86%;border-radius:15px;padding:10px 13px;background:var(--surface2)}.bubble.right{margin-right:auto;background:#d83b4511}.bubble b{font-size:10px;color:var(--red);display:block}.bubble .de{font-weight:700}.bubble small{color:var(--muted);font-size:11px;display:block}.review-card{max-width:560px;margin:20px auto;padding:34px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}.review-card .de{font-size:34px;font-weight:800;margin:18px 0}.review-actions{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:18px}.quiz-option{display:block;width:100%;text-align:right;background:var(--surface);border:1px solid var(--line);padding:13px 15px;border-radius:13px;margin:8px 0;color:var(--ink)}.quiz-option:hover{border-color:var(--red)}.quiz-option.correct{border-color:var(--green);background:#15966c12}.quiz-option.wrong{border-color:var(--red);background:#d83b4512}.record-box{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:12px;margin-top:45px}.notice{background:#e6ae4514;border:1px solid #e6ae4540;color:var(--ink);border-radius:13px;padding:13px;font-size:12px;margin:12px 0}.empty{text-align:center;padding:30px;color:var(--muted)}.hidden{display:none!important}.pill{border-radius:99px;padding:5px 9px;background:var(--surface2);font-size:10px;color:var(--muted)}.toast{position:fixed;bottom:20px;right:50%;transform:translateX(50%);background:#171c2e;color:#fff;padding:11px 18px;border-radius:99px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:60}.toast.show{opacity:1}.page{display:none}.page.active{display:block}.mobile-nav{display:none}
 @media(max-width:1000px){.nav button{padding:8px}.brand{min-width:175px}.level-grid{grid-template-columns:repeat(3,1fr)}.content-layout{grid-template-columns:1fr}.hero-grid{grid-template-columns:1fr  .9fr}}
 @media(max-width:760px){.topbar{height:66px}.topin{gap:8px}.brand{min-width:0;flex:1}.nav{display:none}.mobilemenu{display:block}.hero{padding-top:32px}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:270px;order:-1}.art-word{margin-top:30px}.stats{grid-template-columns:repeat(2,1fr);margin-bottom:28px}.stat{padding:13px}.stat b{font-size:22px}.level-grid{grid-template-columns:repeat(2,1fr)}.feature-grid{grid-template-columns:repeat(2,1fr)}.word-grid,.phrase-grid,.grammar-grid{grid-template-columns:1fr}.section-head h2{font-size:23px}.panel{padding:16px}.actions .iconbtn{width:37px;height:37px}}
 @media(max-width:430px){.feature-grid{grid-template-columns:1fr}.hero h1{font-size:34px}.stats{gap:8px}.stat span{font-size:10px}.toolbar .field{width:100%}.btn{width:100%}}
+
+/* Academy refinement: editorial landing, clear Arabic/German color hierarchy, and visual learning cards */
+body{background:radial-gradient(circle at 8% 5%,rgba(195,154,86,.10),transparent 23%),var(--bg)}
+.topbar{background:rgba(250,247,242,.92);border-bottom-color:rgba(32,43,61,.10)}
+body.dark .topbar{background:rgba(25,32,47,.93)}
+.brandmark{background:linear-gradient(145deg,#202b3d 0 38%,#bf4b55 38% 70%,#c39a56 70%)}
+.nav button.active,.nav button:hover{background:#bf4b5514}
+.hero{padding:64px 0 42px}
+.hero h1{font-weight:900;letter-spacing:-1.8px}
+.hero p{font-size:17px;line-height:2}
+.hero-art{background:#202b3d;min-height:355px}
+.hero-photo{padding:0;min-height:355px;isolation:isolate}
+.hero-photo:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,28,43,.05),rgba(18,28,43,.72)),url("https://framerusercontent.com/images/ACnS6Zg9euilQ0q67vV881qF30.jpg?height=1775&width=2367") center/cover;z-index:-1}
+.hero-photo .art-top,.hero-photo .art-word,.hero-photo .art-meaning,.hero-photo .soundbig{margin-left:24px;margin-right:24px}
+.hero-photo .art-word{font-size:clamp(38px,5vw,58px);margin-top:80px;text-shadow:0 2px 16px #0008}
+.hero-photo .art-meaning{max-width:340px;line-height:1.7;text-shadow:0 1px 8px #000}
+.hero-photo .soundbig{margin-top:15px;background:rgba(255,255,255,.18);backdrop-filter:blur(10px)}
+.trend-feature{display:grid;grid-template-columns:1fr 1.2fr;gap:0;overflow:hidden;border:1px solid var(--line);background:var(--surface);border-radius:26px;box-shadow:var(--shadow);margin:8px 0 26px}
+.trend-feature img{width:100%;height:100%;min-height:230px;object-fit:cover}
+.trend-copy{padding:24px;display:flex;flex-direction:column;justify-content:center}
+.trend-copy h3{font-size:23px;line-height:1.4;margin:8px 0}
+.trend-copy p{color:var(--muted);font-size:13px;margin:0 0 14px}
+.trend-badge{display:inline-flex;align-items:center;gap:7px;color:var(--red);font-weight:900;font-size:11px;letter-spacing:.7px}
+.level-card,.feature,.word-card,.phrase-card,.panel,.grammar-card,.conversation{box-shadow:0 8px 24px rgba(31,43,61,.045)}
+.level-card{border-radius:20px}
+.word-card,.phrase-card{padding:0;overflow:hidden;border-radius:20px}
+.word-card-body,.phrase-card-body{padding:16px}
+.word-visual,.phrase-visual,.story-visual{min-height:112px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#e9e1d2,#f7f1e8);border-bottom:1px solid var(--line)}
+.word-visual:before,.phrase-visual:before,.story-visual:before{content:"";position:absolute;width:160px;height:160px;border:1px solid #ffffffaa;border-radius:50%;top:-88px;right:-34px}
+.word-visual:after,.phrase-visual:after,.story-visual:after{content:"";position:absolute;width:110px;height:110px;border:1px solid #c39a5655;border-radius:50%;bottom:-76px;left:8px}
+.visual-emoji{font-size:54px;filter:drop-shadow(0 8px 8px rgba(32,43,61,.13));z-index:1}
+.visual-caption{position:absolute;bottom:8px;right:12px;color:#6a7483;font-size:10px;font-weight:800;z-index:1}
+.word-head{align-items:center}
+.word-main{color:var(--german);font-size:28px;font-weight:900}
+.word-ar{color:var(--arabic);font-size:15px;font-weight:900}
+.phrase-de{color:var(--german);font-size:19px;font-weight:800}
+.phrase-ar{color:var(--arabic);font-size:14px;font-weight:700}
+.word-card .meta,.phrase-card .meta{line-height:1.8}
+.word-card .example,.phrase-card .example{background:#f5f1e9}
+.word-card .example .de{color:var(--german)}
+.word-card .example small{color:var(--arabic)}
+.card-actions{padding:0 16px 16px;flex-wrap:wrap}
+.mini{border-radius:11px}
+.article{margin:0 0 0 5px}
+.section-head h2{font-weight:900}
+.section-head p{line-height:1.8}
+.stats .stat{border-radius:20px}
+.btn{transition:.2s transform,.2s background,.2s box-shadow}
+.primary{background:var(--red)}
+.primary:hover{background:var(--red2)}
+.topic-cover{display:grid;grid-template-columns:1fr 180px;gap:15px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(110deg,#f3eadb,#fffefa);margin:14px 0 20px}
+.topic-cover .cover-icon{font-size:64px;text-align:center}
+.topic-cover h3{margin:4px 0;color:var(--ink)}
+.topic-cover p{margin:0;color:var(--muted);font-size:12px}
+.convo-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.convo-filter{border:1px solid var(--line);background:var(--surface);padding:8px 13px;border-radius:99px;color:var(--muted);font-size:12px;font-weight:800}
+.convo-filter.active{background:var(--ink);color:white;border-color:var(--ink)}
+.conversation{border-radius:20px}
+.conversation h3{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.conversation .dialogue{gap:12px}
+.bubble{border-radius:17px;padding:13px 15px}
+.bubble .de{color:var(--german);font-size:15px}
+.bubble small{color:var(--arabic);font-weight:700}
+.bubble .mini{margin-top:7px}
+.trend-page-hero{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;margin:18px 0 25px}
+.trend-page-hero img{width:100%;border-radius:24px;min-height:250px;object-fit:cover;box-shadow:var(--shadow)}
+.trend-page-hero h2{font-size:31px;line-height:1.3;margin:8px 0}
+.trend-page-hero p{color:var(--muted)}
+.fact-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:13px}
+.fact b{display:block;color:var(--red);font:800 18px Manrope}
+.fact small{font-size:10px;color:var(--muted)}
+.story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.story-card{border:1px solid var(--line);background:var(--surface);border-radius:20px;overflow:hidden}
+.story-card .story-visual{height:135px}
+.story-card .story-body{padding:16px}
+.story-card h3{margin:0 0 6px;font-size:16px}
+.story-line{padding:11px 0;border-bottom:1px solid var(--line)}
+.story-line:last-child{border:0}
+.story-line .de{color:var(--german);font-weight:700;font-size:14px}
+.story-line .ar{color:var(--arabic);font-size:12px;font-weight:700}
+.source-note{font-size:11px;color:var(--muted);margin-top:14px}
+.daily-trend-strip{display:flex;gap:12px;align-items:center;background:linear-gradient(110deg,#202b3d,#33465d);color:#fff;padding:12px 16px;border-radius:16px;margin-bottom:18px}
+.daily-trend-strip .dt-icon{font-size:25px}
+.daily-trend-strip .dt-copy{flex:1}
+.daily-trend-strip b{display:block;font-size:12px}
+.daily-trend-strip small{display:block;color:#d4dbe5;font-size:10px}
+.daily-trend-strip button{border:1px solid #ffffff50;background:#ffffff15;color:#fff;padding:7px 11px;border-radius:10px;font-size:11px;font-weight:800}
+@media(max-width:760px){
+ .hero{padding-top:35px}.hero-photo .art-word{margin-top:56px}
+ .trend-feature{grid-template-columns:1fr}.trend-feature img{min-height:180px;max-height:210px}
+ .trend-copy{padding:18px}.trend-copy h3{font-size:19px}
+ .trend-page-hero{grid-template-columns:1fr}.trend-page-hero img{min-height:180px}
+ .fact-strip{grid-template-columns:1fr 1fr}.story-grid{grid-template-columns:1fr}
+ .topic-cover{grid-template-columns:1fr 90px}.topic-cover .cover-icon{font-size:45px}
+}
+
 </style>
 </head>
 <body>
@@ -22,13 +119,13 @@
  <div class="wrap topin">
   <a class="brand" href="#" data-page="home"><span class="brandmark">DA</span><span><strong>الأكاديمية الألمانية</strong><small>DEUTSCH AKADEMIE</small></span></a>
   <nav class="nav" id="desktopNav">
-   <button class="active" data-page="home">الرئيسية</button><button data-page="levels">المستويات</button><button data-page="vocabulary">المفردات</button><button data-page="phrases">الجمل</button><button data-page="grammar">القواعد</button><button data-page="conversation">المحادثة</button><button data-page="listening">الاستماع</button><button data-page="reading">القراءة</button><button data-page="writing">الكتابة</button><button data-page="pronunciation">النطق</button><button data-page="practice">الاختبارات</button><button data-page="review">المراجعة</button><button data-page="favorites">المفضلة</button><button data-page="dashboard">تقدمي</button>
+   <button class="active" data-page="home">الرئيسية</button><button data-page="levels">المستويات</button><button data-page="vocabulary">المفردات</button><button data-page="phrases">الجمل</button><button data-page="grammar">القواعد</button><button data-page="conversation">المحادثات</button><button data-page="trending">ترند اليوم</button><button data-page="stories">كتاب القصص</button><button data-page="listening">الاستماع</button><button data-page="reading">القراءة</button><button data-page="writing">الكتابة</button><button data-page="pronunciation">النطق</button><button data-page="practice">الاختبارات</button><button data-page="review">المراجعة</button><button data-page="favorites">المفضلة</button><button data-page="dashboard">تقدمي</button>
   </nav>
   <div class="actions"><button class="iconbtn" id="themeBtn" aria-label="الوضع الليلي">☾</button><button class="iconbtn mobilemenu" id="menuBtn" aria-label="القائمة">☰</button></div>
  </div>
  <div class="mobile-nav" id="mobileNav">
   <div class="wrap" style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:10px 0">
-   <button class="mini" data-page="home">الرئيسية</button><button class="mini" data-page="levels">المستويات</button><button class="mini" data-page="vocabulary">المفردات</button><button class="mini" data-page="phrases">الجمل</button><button class="mini" data-page="grammar">القواعد</button><button class="mini" data-page="conversation">المحادثة</button><button class="mini" data-page="listening">الاستماع</button><button class="mini" data-page="pronunciation">النطق</button><button class="mini" data-page="practice">الاختبارات</button><button class="mini" data-page="review">المراجعة</button><button class="mini" data-page="favorites">المفضلة</button><button class="mini" data-page="dashboard">تقدمي</button><button class="mini" data-page="reading">القراءة</button><button class="mini" data-page="writing">الكتابة</button>
+   <button class="mini" data-page="home">الرئيسية</button><button class="mini" data-page="levels">المستويات</button><button class="mini" data-page="vocabulary">المفردات</button><button class="mini" data-page="phrases">الجمل</button><button class="mini" data-page="grammar">القواعد</button><button class="mini" data-page="conversation">المحادثات</button><button class="mini" data-page="trending">ترند اليوم</button><button class="mini" data-page="stories">كتاب القصص</button><button class="mini" data-page="listening">الاستماع</button><button class="mini" data-page="pronunciation">النطق</button><button class="mini" data-page="practice">الاختبارات</button><button class="mini" data-page="review">المراجعة</button><button class="mini" data-page="favorites">المفضلة</button><button class="mini" data-page="dashboard">تقدمي</button><button class="mini" data-page="reading">القراءة</button><button class="mini" data-page="writing">الكتابة</button><button class="mini" data-page="stories">كتاب القصص</button>
   </div>
  </div>
 </header>
@@ -39,8 +136,9 @@
    <div class="hero-buttons"><button class="btn primary" data-page="levels">ابدأ التعلّم الآن <span>←</span></button><button class="btn secondary" data-page="vocabulary">استكشف قاموس الكلمات</button></div>
    <div class="hero-note">✓ مناسب للمبتدئ تماماً &nbsp; ✓ محتوى متدرج حسب CEFR &nbsp; ✓ احفظ تقدمك على هذا الجهاز</div>
   </div>
-  <div class="hero-art"><div class="art-top"><span class="art-pill">كلمة اليوم · A1</span><span class="art-pill">🇩🇪 Hochdeutsch</span></div><div class="art-word">Willkommen</div><div class="art-meaning">مرحباً بك / أهلاً وسهلاً</div><button class="soundbig" data-speak="Willkommen">🔊 استمع إلى النطق الألماني</button></div>
+  <div class="hero-art hero-photo"><div class="art-top"><span class="art-pill">موضوع اليوم · B1/B2</span><span class="art-pill">🇩🇪 Deutschland</span></div><div class="art-word">Mobilität der Zukunft</div><div class="art-meaning">مستقبل التنقّل والسيارات ذاتية القيادة في برلين</div><button class="soundbig" data-speak="Mobilität der Zukunft">🔊 استمع إلى العنوان</button></div>
  </div></div>
+ <div class="trend-feature"><img src="https://framerusercontent.com/images/ACnS6Zg9euilQ0q67vV881qF30.jpg?height=1775&width=2367" alt="مركبة Verne ذاتية القيادة في خبر إطلاق الاختبارات في برلين"><div class="trend-copy"><span class="trend-badge">● TREND-THEMA · 23.12.2026</span><h3>هل ستقود سيارات الأجرة نفسها في برلين؟</h3><p>خبر واقعي حديث يتحول إلى درس ألماني: مفردات السيارات والتقنية، حوار B1/B2، نطق لكل جملة وأسئلة فهم.</p><button class="btn primary" data-page="trending">اقرأ الخبر وتدرّب على الحوار ←</button><a class="source-note" href="https://www.letsverne.com/news-grid/verne-and-pony-enter-germany" target="_blank" rel="noopener">المصدر: بيان Verne الرسمي</a></div></div>
  <div class="stats">
   <div class="stat"><i>📚</i><b id="statLessons">0</b><span>درس مكتمل</span></div><div class="stat"><i>🧠</i><b id="statWords">0</b><span>كلمة في المراجعة</span></div><div class="stat"><i>⭐</i><b id="statFav">0</b><span>عنصر محفوظ</span></div><div class="stat"><i>🎯</i><b id="statLevel">A0</b><span>مستواك الحالي</span></div>
  </div>
@@ -78,7 +176,7 @@
 </section>
 
 <section class="page" id="page-conversation">
- <div class="section"><div class="section-head"><div><span class="kicker">SPEAKING IN CONTEXT</span><h2>محادثات من الحياة اليومية</h2><p>اقرأ الحوار واستمع إلى كل جملة وتدرّب على الرد.</p></div></div><div id="conversations"></div></div>
+ <div class="section"><div class="section-head"><div><span class="kicker">SPEAKING IN CONTEXT</span><h2>محادثات من الحياة اليومية</h2><p>اقرأ الحوار واستمع إلى كل جملة وتدرّب على الرد.</p></div></div><div class="topic-cover"><div><span class="kicker">REAL-LIFE TOPICS</span><h3>تدرّب حسب المجال الذي يهمك</h3><p>السيارات والتكنولوجيا، الدراسة، العمل، السفر، الصحة، التسوق، الحياة اليومية والمقابلات. اختر المجال ثم استمع لكل سطر واقرأ ترجمته.</p></div><div class="cover-icon">🗣️📚</div></div><div id="conversationFilters" class="convo-toolbar"></div><div id="conversations"></div></div>
 </section>
 
 <section class="page" id="page-listening">
@@ -107,6 +205,22 @@
 
 <section class="page" id="page-reading">
  <div class="section"><div class="section-head"><div><span class="kicker">READING</span><h2>القراءة والفهم</h2><p>نص قصير مناسب للمبتدئين مع مفردات وأسئلة بسيطة.</p></div></div><div class="panel"><span class="pill">A1 · Alltag</span><h3 class="de" style="direction:ltr;text-align:left;font-size:23px">Mein Tag</h3><p class="de" style="direction:ltr;text-align:left;line-height:2">Ich stehe um sieben Uhr auf. Dann frühstücke ich und fahre mit dem Bus zur Schule. Am Nachmittag lerne ich Deutsch. Am Abend lese ich ein Buch und gehe schlafen.</p><hr style="border:0;border-top:1px solid var(--line)"><p>أستيقظ في الساعة السابعة. ثم أتناول الإفطار وأذهب بالحافلة إلى المدرسة. بعد الظهر أدرس الألمانية. في المساء أقرأ كتاباً وأذهب للنوم.</p><h3>سؤال الفهم</h3><p>Wann lernt die Person Deutsch?</p><button class="mini" data-answer="صح">Am Nachmittag</button> <button class="mini" data-answer="خطأ">Am Morgen</button><p id="readFeedback" class="meta"></p></div></div>
+</section>
+
+<section class="page" id="page-stories">
+ <div class="section"><div class="section-head"><div><span class="kicker">THE GERMAN STORYBOOK</span><h2>كتاب القصص الألمانية</h2><p>قصص قصيرة أصلية متدرجة، كل جملة بالألمانية وتحتها ترجمتها، مع زر نطق.</p></div></div><div class="story-grid" id="storyGrid"></div></div>
+</section>
+
+<section class="page" id="page-trending">
+ <div class="section"><div class="section-head"><div><span class="kicker">TRENDING GERMANY · 23 DECEMBER 2026</span><h2>موضوع اليوم: سيارات الأجرة ذاتية القيادة في برلين</h2><p>درس إخباري أصلي يجمع القراءة والمفردات والاستماع والمحادثة.</p></div><span class="pill">B1–B2</span></div>
+  <div class="trend-page-hero"><img src="https://framerusercontent.com/images/ACnS6Zg9euilQ0q67vV881qF30.jpg?height=1775&width=2367" alt="سيارة أجرة ذاتية القيادة في برلين"><div><span class="trend-badge">AKTUELLES THEMA · AKTUALISIERT 25.12.2026</span><h2>Robotaxis kommen nach Berlin</h2><p>أعلنت Verne وPony.ai وUber في 23 ديسمبر 2026 خططاً لبدء اختبارات غير تجارية في برلين مطلع 2027. الهدف المعلن هو تطوير خدمة رحلات ذاتية القيادة، مع طرح تجاري مستهدف بحلول نهاية 2027، وفق الموافقات والاختبارات.</p><button class="btn primary" data-speak="Robotaxis kommen nach Berlin">🔊 استمع إلى العنوان الألماني</button><p class="source-note">الصورة من بيان Verne الصحفي. <a href="https://www.letsverne.com/news-grid/verne-and-pony-enter-germany" target="_blank" rel="noopener">اقرأ المصدر الرسمي</a> · <a href="https://www.berlin.de/sen/web/presse/pressemitteilungen/2026/20261223_pm-berlin-freut-sich-ueber-erprobung-autonomer-fahrzeuge-in-der-hauptstadt.pdf" target="_blank" rel="noopener">بيان حكومة برلين</a>.</p></div></div>
+  <div class="fact-strip"><div class="fact"><b>23.12.2026</b><small>تاريخ الإعلان</small></div><div class="fact"><b>Anfang 2027</b><small>موعد الاختبارات غير التجارية المتوقع</small></div><div class="fact"><b>Level 4</b><small>تصريح اختبار القيادة الآلية</small></div></div>
+  <div class="panel"><h3>ملخص الخبر بالألمانية</h3><p class="de" style="direction:ltr;text-align:left;font-weight:700;color:var(--german);line-height:2">Verne, Pony.ai und Uber planen autonome Fahrten in Berlin. Die Unternehmen bereiten Tests mit selbstfahrenden Fahrzeugen vor. Die nicht-kommerziellen Tests sollen Anfang 2027 beginnen. Vor einem regulären Betrieb müssen Technik, Sicherheit und rechtliche Fragen sorgfältig geprüft werden.</p><p style="color:var(--arabic);font-weight:700">تخطط الشركات لرحلات ذاتية القيادة في برلين. وتستعد لاختبارات بمركبات تقود نفسها. ومن المتوقع أن تبدأ الاختبارات غير التجارية في أوائل 2027. وقبل التشغيل المنتظم يجب فحص التقنية والسلامة والجوانب القانونية بعناية.</p><button class="mini" data-speak="Verne, Pony.ai und Uber planen autonome Fahrten in Berlin. Die Unternehmen bereiten Tests mit selbstfahrenden Fahrzeugen vor.">🔊 استمع إلى الملخص</button></div>
+  <div class="panel" style="margin-top:14px"><h3>قاموس الموضوع</h3><div class="word-grid" id="trendWords"></div></div>
+  <div class="panel" style="margin-top:14px"><h3>حوار كامل · Diskussion über Robotaxis</h3><p class="meta">حوار تدريبي أصلي بمستوى B1/B2. اضغط زر الصوت للاستماع إلى كل جملة.</p><div id="trendDialogue"></div></div>
+  <div class="panel" style="margin-top:14px"><h3>قاعدة لغوية داخل الخبر</h3><p><b>الجمل الفرعية مع dass وob</b>: يأتي الفعل المصرف في نهاية الجملة التابعة.</p><p class="de" style="color:var(--german);direction:ltr;text-align:left">Viele Menschen fragen sich, ob Robotaxis sicher sind.</p><p style="color:var(--arabic)">يتساءل كثير من الناس عما إذا كانت سيارات الأجرة ذاتية القيادة آمنة.</p><button class="mini" data-speak="Viele Menschen fragen sich, ob Robotaxis sicher sind.">🔊 استمع</button></div>
+  <div class="panel" style="margin-top:14px"><h3>اختبر فهم الخبر</h3><p>Wann sollen die nicht-kommerziellen Tests in Berlin beginnen?</p><button class="quiz-option" data-trend-answer="bad">Im Sommer 2026.</button><button class="quiz-option" data-trend-answer="good">Anfang 2027.</button><p id="trendFeedback" class="meta"></p></div>
+ </div>
 </section>
 
 <section class="page" id="page-writing">
