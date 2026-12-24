@@ -112,6 +112,23 @@ body.dark .topbar{background:rgba(25,32,47,.93)}
  .topic-cover{grid-template-columns:1fr 90px}.topic-cover .cover-icon{font-size:45px}
 }
 
+
+.word-card-body,.phrase-card-body{padding:16px}
+.word-main{color:var(--german);font-size:27px;font-weight:900}
+.word-ar{color:var(--arabic);font-size:15px;font-weight:900}
+.phrase-de{color:var(--german);font-size:18px;font-weight:900;line-height:1.8}
+.phrase-ar{color:var(--arabic);font-size:14px;font-weight:800;line-height:1.8}
+.word-visual,.phrase-visual{min-height:118px;background:linear-gradient(135deg,#eee5d4,#f8f4ed);border-bottom:1px solid var(--line)}
+.visual-emoji{font-size:54px;filter:drop-shadow(0 8px 8px rgba(32,43,61,.13))}
+.word-card .example,.phrase-card .example{background:#f5f1e9;line-height:1.9}
+.word-card .example .de{color:var(--german)}
+.word-card .example small{color:var(--arabic);font-weight:700}
+.phrase-card .example{font-size:12px;color:var(--muted)}
+.bubble .de{color:var(--german);font-size:15px;font-weight:800;line-height:1.8}
+.bubble small{color:var(--arabic);font-weight:700;line-height:1.8}
+.conversation h3{font-weight:900}
+.pagination{display:flex;align-items:center;justify-content:center;gap:16px;padding:20px}
+.daily-trend-strip{border:1px solid #c39a5633}
 </style>
 </head>
 <body>
@@ -161,13 +178,13 @@ body.dark .topbar{background:rgba(25,32,47,.93)}
 <section class="page" id="page-vocabulary">
  <div class="section"><div class="section-head"><div><span class="kicker">GERMAN WORD BANK</span><h2>قاموس المفردات الألمانية</h2><p>ابدأ بمجموعة الكلمات التعليمية المتاحة، وابحث حسب الكلمة أو المستوى أو النوع.</p></div><span class="pill" id="wordCount"></span></div>
   <div class="toolbar"><input class="field search" id="wordSearch" placeholder="ابحث بالألمانية أو العربية..."><select class="field" id="wordLevel"><option value="">كل المستويات</option><option>A0</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option></select><select class="field" id="wordType"><option value="">كل الأنواع</option><option value="اسم">أسماء</option><option value="فعل">أفعال</option><option value="صفة">صفات</option><option value="ظرف">ظروف</option><option value="تعبير">تعبيرات</option></select><select class="field" id="wordTopic"><option value="">كل المجالات</option></select><button class="btn secondary" id="showFavWords">⭐ المفضلة</button><button class="btn secondary" id="showAllWords">عرض الكل</button></div>
-  <div class="daily-trend-strip"><span class="dt-icon">🚕</span><div class="dt-copy"><b>موضوع الساعة: Robotaxis in Berlin</b><small>تعلم كلمات التقنية والسيارات والنقل من خبر ألماني حديث.</small></div><button data-page="trending">افتح الموضوع</button></div><div class="word-grid" id="wordGrid"></div>
+  <div class="daily-trend-strip"><span class="dt-icon">🚕</span><div class="dt-copy"><b>موضوع الساعة: Robotaxis in Berlin</b><small>تعلم كلمات التقنية والسيارات والنقل من خبر ألماني حديث.</small></div><button data-page="trending">افتح الموضوع</button></div><div class="word-grid" id="wordGrid"></div><div id="wordPagination"></div>
  </div>
 </section>
 
 <section class="page" id="page-phrases">
  <div class="section"><div class="section-head"><div><span class="kicker">USEFUL SENTENCES</span><h2>مكتبة الجمل والتعبيرات</h2><p>جمل عملية يمكنك استخدامها في الحياة اليومية.</p></div><span class="pill" id="phraseCount"></span></div>
-  <div class="toolbar"><input class="field search" id="phraseSearch" placeholder="ابحث في الجمل..."><select class="field" id="phraseLevel"><option value="">كل المستويات</option><option>A0</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option></select><select class="field" id="phraseTopic"><option value="">كل الموضوعات</option><option>التعارف</option><option>التسوق</option><option>السفر</option><option>الدراسة</option><option>العمل</option><option>الصحة</option></select></div><div class="daily-trend-strip"><span class="dt-icon">📰</span><div class="dt-copy"><b>جمل من موضوع الساعة</b><small>عبّر عن التقنية والسلامة والقيادة الذاتية بجمل ألمانية مترجمة.</small></div><button data-page="trending">اقرأ الحوار</button></div><div class="phrase-grid" id="phraseGrid"></div>
+  <div class="toolbar"><input class="field search" id="phraseSearch" placeholder="ابحث في الجمل..."><select class="field" id="phraseLevel"><option value="">كل المستويات</option><option>A0</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option></select><select class="field" id="phraseTopic"><option value="">كل الموضوعات</option><option>التعارف</option><option>التسوق</option><option>السفر</option><option>الدراسة</option><option>العمل</option><option>الصحة</option></select></div><div class="daily-trend-strip"><span class="dt-icon">📰</span><div class="dt-copy"><b>جمل من موضوع الساعة</b><small>عبّر عن التقنية والسلامة والقيادة الذاتية بجمل ألمانية مترجمة.</small></div><button data-page="trending">اقرأ الحوار</button></div><div class="phrase-grid" id="phraseGrid"></div><div id="phrasePagination"></div>
  </div>
 </section>
 
@@ -503,6 +520,36 @@ const conversations=[
 {topic:"موضوع الساعة: سيارات الأجرة ذاتية القيادة",icon:"🚕",title:"Robotaxis in Berlin · B1/B2",level:"B2",lines:[
 ["Mira","Hast du die Nachricht über die Robotaxis in Berlin gelesen?","هل قرأت الخبر عن سيارات الأجرة ذاتية القيادة في برلين؟"],["Samir","Ja. Verne, Pony.ai und Uber planen dort gemeinsame Tests.","نعم. تخطط شركات Verne وPony.ai وUber لإجراء اختبارات مشتركة هناك."],["Mira","Was bedeutet eigentlich ein Robotaxi?","ما المقصود بسيارة الأجرة ذاتية القيادة؟"],["Samir","Das ist ein Fahrzeug, das mithilfe von Sensoren und Software selbstständig fahren kann.","هي مركبة تستطيع القيادة بشكل مستقل بمساعدة المستشعرات والبرمجيات."],["Mira","Wann sollen die nicht-kommerziellen Tests beginnen?","متى من المقرر أن تبدأ الاختبارات غير التجارية؟"],["Samir","Laut der Ankündigung vom 23. Dezember werden sie für Anfang 2027 vorbereitet.","وفقاً للإعلان الصادر في 23 ديسمبر، يجري التحضير لها لتبدأ في أوائل 2027."],["Mira","Welche Fragen müssen vor einem regulären Betrieb geklärt werden?","ما الأسئلة التي يجب حسمها قبل التشغيل المنتظم؟"],["Samir","Vor allem Verkehrssicherheit, Datenschutz, Haftung und die Genehmigungen.","خصوصاً السلامة المرورية وحماية البيانات والمسؤولية القانونية والتصاريح."],["Mira","Könnten Robotaxis den öffentlichen Verkehr ersetzen?","هل يمكن لسيارات الأجرة الذاتية أن تحل محل النقل العام؟"],["Samir","Wahrscheinlich nicht vollständig. Sie könnten ihn ergänzen, wenn sie zuverlässig und bezahlbar sind.","على الأرجح ليس بالكامل. قد تكمله إذا كانت موثوقة ومناسبة التكلفة."],["Mira","Ich finde, dass die Tests transparent sein sollten.","أرى أن الاختبارات ينبغي أن تكون شفافة."],["Samir","Da stimme ich zu. Die Ergebnisse müssen sorgfältig ausgewertet werden.","أتفق معك. يجب تقييم النتائج بعناية."]]}
 ];
+
+const trendTerms=[
+{de:"das Robotaxi",article:"das",plural:"Robotaxis",ar:"سيارة أجرة ذاتية القيادة",type:"اسم",level:"B2",topic:"التكنولوجيا والسيارات",visual:"🚕",ex:"Das Robotaxi fährt ohne menschlichen Fahrer.",exar:"تسير سيارة الأجرة ذاتية القيادة دون سائق بشري."},
+{de:"autonom",ar:"ذاتي / مستقل",type:"صفة",level:"B2",topic:"التكنولوجيا والسيارات",visual:"🧭",ex:"Das Fahrzeug kann autonom fahren.",exar:"يمكن للمركبة القيادة ذاتياً."},
+{de:"fahrerlos",ar:"بلا سائق",type:"صفة",level:"B2",topic:"التكنولوجيا والسيارات",visual:"🚘",ex:"Fahrerlose Fahrzeuge werden auf öffentlichen Straßen getestet.",exar:"تُختبر المركبات التي تسير بلا سائق على الطرق العامة."},
+{de:"der Sensor",article:"der",plural:"Sensoren",ar:"المستشعر",type:"اسم",level:"B2",topic:"التكنولوجيا والسيارات",visual:"📡",ex:"Sensoren erfassen die Umgebung des Fahrzeugs.",exar:"ترصد المستشعرات البيئة المحيطة بالمركبة."},
+{de:"die Testfahrt",article:"die",plural:"Testfahrten",ar:"رحلة اختبار",type:"اسم",level:"B2",topic:"التكنولوجيا والسيارات",visual:"🛣️",ex:"Die erste Testfahrt ist für 2027 geplant.",exar:"من المخطط إجراء أول رحلة اختبار في 2027."},
+{de:"die Genehmigung",article:"die",plural:"Genehmigungen",ar:"التصريح / الموافقة",type:"اسم",level:"B2",topic:"التكنولوجيا والسيارات",visual:"📋",ex:"Für den Betrieb ist eine behördliche Genehmigung erforderlich.",exar:"يلزم الحصول على تصريح رسمي للتشغيل."},
+{de:"die Verkehrssicherheit",article:"die",plural:"—",ar:"السلامة المرورية",type:"اسم",level:"B2",topic:"التكنولوجيا والسيارات",visual:"🛡️",ex:"Verkehrssicherheit hat höchste Priorität.",exar:"السلامة المرورية لها الأولوية القصوى."},
+{de:"die Haftung",article:"die",plural:"Haftungen",ar:"المسؤولية القانونية",type:"اسم",level:"C1",topic:"القانون والتكنولوجيا",visual:"⚖️",ex:"Die Haftung bei einem Unfall muss klar geregelt sein.",exar:"يجب تنظيم المسؤولية القانونية عند وقوع حادث بوضوح."},
+{de:"die Kartierung",article:"die",plural:"Kartierungen",ar:"رسم الخرائط",type:"اسم",level:"B2",topic:"التكنولوجيا والسيارات",visual:"🗺️",ex:"Die Kartierung der Straßen ist Teil der Vorbereitung.",exar:"يُعد رسم خرائط الشوارع جزءاً من الاستعدادات."},
+{de:"der Datenschutz",article:"der",plural:"—",ar:"حماية البيانات",type:"اسم",level:"B2",topic:"القانون والتكنولوجيا",visual:"🔐",ex:"Der Datenschutz muss von Anfang an berücksichtigt werden.",exar:"يجب مراعاة حماية البيانات منذ البداية."},
+{de:"die Testphase",article:"die",plural:"Testphasen",ar:"مرحلة الاختبار",type:"اسم",level:"B2",topic:"التكنولوجيا والسيارات",visual:"🧪",ex:"Während der Testphase werden die Ergebnisse ausgewertet.",exar:"يجري تقييم النتائج أثناء مرحلة الاختبار."},
+{de:"die Zulassung",article:"die",plural:"Zulassungen",ar:"الترخيص",type:"اسم",level:"C1",topic:"القانون والتكنولوجيا",visual:"📑",ex:"Die Zulassung hängt von den gesetzlichen Anforderungen ab.",exar:"يعتمد الترخيص على المتطلبات القانونية."}
+];
+for(const item of trendTerms){if(!words.some(w=>w.de.toLowerCase()===item.de.toLowerCase()))words.push(item);}
+const trendPhrases=[
+{de:"Die Unternehmen bereiten Tests mit autonomen Fahrzeugen vor.",ar:"تستعد الشركات لاختبارات بمركبات ذاتية القيادة.",level:"B2",topic:"التكنولوجيا والسيارات",rule:"bereiten ... vor فعل منفصل؛ mit + Dativ.",visual:"🚘"},
+{de:"Die nicht-kommerziellen Tests sollen Anfang 2027 beginnen.",ar:"من المتوقع أن تبدأ الاختبارات غير التجارية في أوائل 2027.",level:"B2",topic:"الأخبار",rule:"sollen + Infinitiv للتعبير عن الخطة أو التوقع.",visual:"📅"},
+{de:"Verne hat mit der Kartierung der Berliner Straßen begonnen.",ar:"بدأت شركة Verne رسم خرائط شوارع برلين.",level:"B2",topic:"الأخبار",rule:"Perfekt مع haben؛ mit + Dativ.",visual:"🗺️"},
+{de:"Die Technik muss im echten Stadtverkehr gründlich geprüft werden.",ar:"يجب اختبار التقنية بعناية في حركة المرور الحقيقية داخل المدينة.",level:"B2",topic:"التكنولوجيا والسيارات",rule:"Passiv مع Modalverb.",visual:"🛣️"},
+{de:"Es ist noch nicht entschieden, wann ein regulärer Dienst starten kann.",ar:"لم يُحسم بعد متى يمكن أن تبدأ الخدمة المنتظمة.",level:"C1",topic:"الأخبار",rule:"جملة غير شخصية مع wann والفعل في النهاية.",visual:"❓"},
+{de:"Die Sicherheit der Fahrgäste muss gewährleistet sein.",ar:"يجب ضمان سلامة الركاب.",level:"B2",topic:"التكنولوجيا والسيارات",rule:"Passiv/تركيب وصفي مع gewährleistet sein.",visual:"🛡️"},
+{de:"Viele Menschen fragen sich, wer bei einem Unfall haftet.",ar:"يتساءل كثير من الناس عمن يتحمل المسؤولية عند وقوع حادث.",level:"C1",topic:"النقاش",rule:"سؤال غير مباشر مع wer والفعل في النهاية.",visual:"⚖️"},
+{de:"Autonome Taxis könnten den öffentlichen Verkehr ergänzen.",ar:"قد تكمل سيارات الأجرة الذاتية وسائل النقل العام.",level:"B2",topic:"التكنولوجيا والسيارات",rule:"Konjunktiv II للفكرة المحتملة.",visual:"🚕"},
+{de:"Die Ergebnisse der Testphase müssen transparent veröffentlicht werden.",ar:"يجب نشر نتائج مرحلة الاختبار بشفافية.",level:"C1",topic:"الأخبار",rule:"Passiv مع Modalverb.",visual:"📢"},
+{de:"Ob die Technologie zuverlässig funktioniert, wird sich erst später zeigen.",ar:"لن يتضح إلا لاحقاً ما إذا كانت التقنية تعمل بموثوقية.",level:"C1",topic:"النقاش",rule:"ob تقدم جملة غير مباشرة، والفعل في نهاية الجملة التابعة.",visual:"🔎"}
+];
+for(const item of trendPhrases){if(!phrases.some(p=>p.de.toLowerCase()===item.de.toLowerCase()))phrases.push(item);}
+
 let state=loadState();
 function loadState(){try{return Object.assign({favorites:[],review:{},done:[],dark:false,quizBest:0,level:"A0"},JSON.parse(localStorage.getItem("deutschAkademieState")||"{}"))}catch(e){return {favorites:[],review:{},done:[],dark:false,quizBest:0,level:"A0"}}}
 function save(){localStorage.setItem("deutschAkademieState",JSON.stringify(state));updateStats()}
@@ -510,7 +557,7 @@ function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t
 function updateStats(){const due=Object.values(state.review).filter(x=>x.due<=Date.now()).length;["statLessons","dashLessons"].forEach(id=>document.getElementById(id).textContent=state.done.length);["statWords","dashWords"].forEach(id=>document.getElementById(id).textContent=Object.keys(state.review).length);["statFav","dashFav"].forEach(id=>document.getElementById(id).textContent=state.favorites.length);document.getElementById("statLevel").textContent=state.level||"A0";document.getElementById("dashDue").textContent=due;document.getElementById("statLessons").textContent=state.done.length;document.getElementById("statWords").textContent=Object.keys(state.review).length}
 function speak(text,rate){if(!("speechSynthesis" in window)){toast("ميزة النطق غير مدعومة في هذا المتصفح");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="de-DE";u.rate=rate||1;const voices=speechSynthesis.getVoices();const v=voices.find(x=>x.lang==="de-DE")||voices.find(x=>x.lang&&x.lang.toLowerCase().startsWith("de"));if(v)u.voice=v;u.onerror=()=>toast("تعذر تشغيل الصوت على هذا الجهاز");speechSynthesis.speak(u)}
 function navTo(page){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));const target=document.getElementById("page-"+page);if(!target){return}target.classList.add("active");document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.getElementById("mobileNav").style.display="none";window.scrollTo({top:0,behavior:"smooth"});if(page==="review")renderReview();if(page==="dashboard")renderDashboard();if(page==="favorites")renderFavorites()}
-document.addEventListener("click",e=>{const p=e.target.closest("[data-page]");if(p){e.preventDefault();navTo(p.dataset.page)}const s=e.target.closest("[data-speak]");if(s)speak(s.dataset.speak,1);const f=e.target.closest("[data-answer]");if(f){document.getElementById("readFeedback").textContent=f.dataset.answer==="صح"?"إجابة صحيحة! Sehr gut!":"حاول مرة أخرى."}})
+document.addEventListener("click",e=>{const p=e.target.closest("[data-page]");if(p){e.preventDefault();navTo(p.dataset.page)}const slow=e.target.closest("[data-speak-rate]");if(slow)speak(slow.dataset.speakRate,+slow.dataset.rate||.75);const s=e.target.closest("[data-speak]");if(s)speak(s.dataset.speak,1);const rateButton=e.target.closest("[data-page-kind]");if(rateButton){if(rateButton.dataset.pageKind==="word"){wordPage=+rateButton.dataset.pageNumber;renderWords()}else{phrasePage=+rateButton.dataset.pageNumber;renderPhrases()}}const allDialogues=e.target.closest("[data-dialogue-all]");if(allDialogues){const item=conversations[+allDialogues.dataset.dialogueAll];if(item)speakDialogue(item.lines)}const f=e.target.closest("[data-answer]");if(f){document.getElementById("readFeedback").textContent=f.dataset.answer==="صح"?"إجابة صحيحة! Sehr gut!":"حاول مرة أخرى."}})
 document.getElementById("menuBtn").onclick=()=>{const el=document.getElementById("mobileNav");el.style.display=el.style.display==="block"?"none":"block"};
 document.getElementById("themeBtn").onclick=()=>{state.dark=!state.dark;document.body.classList.toggle("dark",state.dark);document.getElementById("themeBtn").textContent=state.dark?"☀":"☾";save()};
 if(state.dark){document.body.classList.add("dark");document.getElementById("themeBtn").textContent="☀"}
@@ -546,18 +593,86 @@ function openLesson(id){
  stage.scrollIntoView({behavior:"smooth"});
 }
 
-function wordCard(w){const key=w.de;const fav=state.favorites.includes("w:"+key);const rev=!!state.review["w:"+key];return '<article class="word-card"><div class="word-head"><div><div class="word-main">'+w.de+'</div><div class="word-ar">'+w.ar+'</div></div>'+(w.article?'<span class="article '+w.article+'">'+w.article+'</span>':'<span class="pill">'+w.level+'</span>')+'</div><div class="meta">'+w.type+' · '+w.level+' · '+w.topic+(w.plural?' · الجمع: '+w.plural:'')+'</div><div class="example"><div class="de">'+w.ex+'</div><small>'+w.exar+'</small></div><div class="card-actions"><button class="mini" data-speak="'+w.de.replace(/"/g,'&quot;')+'">🔊 استمع</button><button class="mini '+(fav?'saved':'')+'" data-fav-word="'+key+'">'+(fav?'★ محفوظ':'☆ المفضلة')+'</button><button class="mini '+(rev?'saved':'')+'" data-review-word="'+key+'">'+(rev?'✓ في المراجعة':'+ مراجعة')+'</button></div></article>'}
-function renderWords(filterFav){const q=(document.getElementById("wordSearch").value||"").trim().toLowerCase(),lv=document.getElementById("wordLevel").value,tp=document.getElementById("wordType").value;const arr=words.filter(w=>(!q||[w.de,w.ar,w.ex,w.topic].join(" ").toLowerCase().includes(q))&&(!lv||w.level===lv)&&(!tp||w.type===tp)&&(!filterFav||state.favorites.includes("w:"+w.de)));document.getElementById("wordGrid").innerHTML=arr.map(wordCard).join("")||'<div class="empty">لا توجد نتائج مطابقة.</div>';document.getElementById("wordCount").textContent=arr.length+" كلمة معروضة"}
-document.getElementById("wordSearch").oninput=()=>renderWords();document.getElementById("wordLevel").onchange=()=>renderWords();document.getElementById("wordType").onchange=()=>renderWords();document.getElementById("showFavWords").onclick=()=>renderWords(true);document.getElementById("showAllWords").onclick=()=>renderWords();
-function phraseCard(p){return '<article class="phrase-card"><div class="phrase-de">'+p.de+'</div><div class="phrase-ar">'+p.ar+'</div><div class="meta">'+p.level+' · '+p.topic+'</div><div class="example"><small>القاعدة / الاستخدام</small>'+p.rule+'</div><div class="card-actions"><button class="mini" data-speak="'+p.de.replace(/"/g,'&quot;')+'">🔊 استمع</button><button class="mini" data-fav-phrase="'+p.de+'">☆ احفظ الجملة</button><button class="mini" data-review-phrase="'+p.de+'">+ مراجعة</button></div></article>'}
-function renderPhrases(){const q=(document.getElementById("phraseSearch").value||"").toLowerCase(),lv=document.getElementById("phraseLevel").value,tp=document.getElementById("phraseTopic").value;const arr=phrases.filter(p=>(!q||(p.de+" "+p.ar+" "+p.rule).toLowerCase().includes(q))&&(!lv||p.level===lv)&&(!tp||p.topic===tp));document.getElementById("phraseGrid").innerHTML=arr.map(phraseCard).join("")||'<div class="empty">لا توجد جمل مطابقة.</div>';document.getElementById("phraseCount").textContent=arr.length+" جملة في هذه المجموعة"}
-["phraseSearch","phraseLevel","phraseTopic"].forEach(id=>document.getElementById(id).addEventListener(id==="phraseSearch"?"input":"change",renderPhrases));
+
+function visualFor(topic,text){
+ const map={"التحيات":"👋","أساسيات":"🔤","الأفعال":"🧩","المنزل":"🏠","السكن":"🏠","الأسرة":"👨‍👩‍👧","الطعام":"🍎","الدراسة":"📚","التعلم":"🧠","العمل":"💼","الصحة":"🩺","السفر":"🧳","المواصلات":"🚆","السيارات":"🚘","التكنولوجيا":"💻","التكنولوجيا والسيارات":"🚕","القانون والتكنولوجيا":"⚖️","التسوق":"🛍️","المطاعم":"🍽️","البيئة":"🌱","الأخبار":"📰","أكاديمي":"🎓","النقاش":"💬","التواصل":"🗣️","الحياة اليومية":"📅","الحياة في ألمانيا":"🇩🇪","المدينة":"🏙️","الملابس":"👕","الحيوانات":"🐾","الفنادق":"🏨"};
+ return map[topic]||"🇩🇪";
+}
+let wordPage=1,phrasePage=1,wordFilterFav=false;
+const wordPageSize=36,phrasePageSize=24;
+function makePagination(containerId,page,total,size,kind){
+ const el=document.getElementById(containerId);if(!el)return;
+ const pages=Math.max(1,Math.ceil(total/size));
+ el.innerHTML='<div class="pagination"><button class="mini" data-page-kind="'+kind+'" data-page-number="'+Math.max(1,page-1)+'" '+(page<=1?'disabled':'')+'>السابق</button><span class="meta">صفحة '+page+' من '+pages+' · '+total+' عنصر</span><button class="mini" data-page-kind="'+kind+'" data-page-number="'+Math.min(pages,page+1)+'" '+(page>=pages?'disabled':'')+'>التالي</button></div>';
+}
+function wordCard(w){
+ const key=w.de,fav=state.favorites.includes("w:"+key),rev=!!state.review["w:"+key],picture=w.visual||visualFor(w.topic,w.de);
+ return '<article class="word-card"><div class="word-visual"><span class="visual-emoji">'+picture+'</span><span class="visual-caption">رسم توضيحي · '+w.topic+'</span></div><div class="word-card-body"><div class="word-head"><div><div class="word-main">'+w.de+'</div><div class="word-ar">'+w.ar+'</div></div>'+(w.article?'<span class="article '+w.article+'">'+w.article+'</span>':'<span class="pill">'+w.level+'</span>')+'</div><div class="meta">'+w.type+' · '+w.level+' · '+w.topic+(w.plural?' · الجمع: '+w.plural:'')+'</div><div class="example"><div class="de">'+w.ex+'</div><small>'+w.exar+'</small></div></div><div class="card-actions"><button class="mini" data-speak="'+w.de.replace(/"/g,'&quot;')+'">🔊 1x</button><button class="mini" data-speak-rate="'+w.de.replace(/"/g,'&quot;')+'" data-rate=".75">🐢 0.75x</button><button class="mini '+(fav?'saved':'')+'" data-fav-word="'+key+'">'+(fav?'★ محفوظ':'☆ المفضلة')+'</button><button class="mini '+(rev?'saved':'')+'" data-review-word="'+key+'">'+(rev?'✓ في المراجعة':'+ مراجعة')+'</button></div></article>';
+}
+function renderWords(filterFav){
+ if(typeof filterFav==="boolean")wordFilterFav=filterFav;
+ const q=(document.getElementById("wordSearch").value||"").trim().toLowerCase(),lv=document.getElementById("wordLevel").value,tp=document.getElementById("wordType").value,topic=document.getElementById("wordTopic").value;
+ const arr=words.filter(w=>(!q||[w.de,w.ar,w.ex,w.topic].join(" ").toLowerCase().includes(q))&&(!lv||w.level===lv)&&(!tp||w.type===tp)&&(!topic||w.topic===topic)&&(!wordFilterFav||state.favorites.includes("w:"+w.de)));
+ const totalPages=Math.max(1,Math.ceil(arr.length/wordPageSize));wordPage=Math.min(wordPage,totalPages);
+ const shown=arr.slice((wordPage-1)*wordPageSize,wordPage*wordPageSize);
+ document.getElementById("wordGrid").innerHTML=shown.map(wordCard).join("")||'<div class="empty">لا توجد نتائج مطابقة.</div>';
+ document.getElementById("wordCount").textContent=arr.length+" كلمة متاحة في المجموعة";
+ makePagination("wordPagination",wordPage,arr.length,wordPageSize,"word");
+}
+function initWordFilters(){
+ const sel=document.getElementById("wordTopic");if(sel){const topics=[...new Set(words.map(w=>w.topic))].sort();sel.innerHTML='<option value="">كل المجالات</option>'+topics.map(t=>'<option>'+t+'</option>').join("");sel.onchange=()=>{wordPage=1;renderWords()};}
+}
+document.getElementById("wordSearch").oninput=()=>{wordPage=1;renderWords(false)};document.getElementById("wordLevel").onchange=()=>{wordPage=1;renderWords(false)};document.getElementById("wordType").onchange=()=>{wordPage=1;renderWords(false)};document.getElementById("showFavWords").onclick=()=>{wordPage=1;renderWords(true)};document.getElementById("showAllWords").onclick=()=>{wordPage=1;renderWords(false)};
+function phraseCard(p){
+ const visual=p.visual||visualFor(p.topic,p.de);
+ return '<article class="phrase-card"><div class="phrase-visual"><span class="visual-emoji">'+visual+'</span><span class="visual-caption">موقف: '+p.topic+'</span></div><div class="phrase-card-body"><div class="phrase-de">'+p.de+'</div><div class="phrase-ar">'+p.ar+'</div><div class="meta">'+p.level+' · '+p.topic+'</div><div class="example"><small>القاعدة / الاستخدام</small><div>'+p.rule+'</div></div></div><div class="card-actions"><button class="mini" data-speak="'+p.de.replace(/"/g,'&quot;')+'">🔊 1x</button><button class="mini" data-speak-rate="'+p.de.replace(/"/g,'&quot;')+'" data-rate=".75">🐢 0.75x</button><button class="mini" data-fav-phrase="'+p.de+'">☆ احفظ الجملة</button><button class="mini" data-review-phrase="'+p.de+'">+ مراجعة</button></div></article>';
+}
+function renderPhrases(){
+ const q=(document.getElementById("phraseSearch").value||"").toLowerCase(),lv=document.getElementById("phraseLevel").value,tp=document.getElementById("phraseTopic").value;
+ const arr=phrases.filter(p=>(!q||(p.de+" "+p.ar+" "+p.rule+" "+p.topic).toLowerCase().includes(q))&&(!lv||p.level===lv)&&(!tp||p.topic===tp));
+ const totalPages=Math.max(1,Math.ceil(arr.length/phrasePageSize));phrasePage=Math.min(phrasePage,totalPages);
+ const shown=arr.slice((phrasePage-1)*phrasePageSize,phrasePage*phrasePageSize);
+ document.getElementById("phraseGrid").innerHTML=shown.map(phraseCard).join("")||'<div class="empty">لا توجد جمل مطابقة.</div>';
+ document.getElementById("phraseCount").textContent=arr.length+" جملة متاحة في المكتبة";
+ makePagination("phrasePagination",phrasePage,arr.length,phrasePageSize,"phrase");
+}
+function initPhraseFilters(){
+ const sel=document.getElementById("phraseTopic");if(sel){const current=sel.value;const topics=[...new Set(phrases.map(p=>p.topic))].sort();sel.innerHTML='<option value="">كل الموضوعات</option>'+topics.map(t=>'<option>'+t+'</option>').join("");sel.value=topics.includes(current)?current:"";sel.onchange=()=>{phrasePage=1;renderPhrases()};}
+}
+document.getElementById("phraseSearch").oninput=()=>{phrasePage=1;renderPhrases()};document.getElementById("phraseLevel").onchange=()=>{phrasePage=1;renderPhrases()};
+
 document.addEventListener("click",e=>{const a=e.target.closest("[data-fav-word]");if(a){toggleFav("w:"+a.dataset.favWord);renderWords()}const b=e.target.closest("[data-fav-phrase]");if(b){toggleFav("p:"+b.dataset.favPhrase);toast("تم تحديث المفضلة")}const c=e.target.closest("[data-review-word]");if(c){addReview("w:"+c.dataset.reviewWord,c.dataset.reviewWord);renderWords();toast("أُضيفت للمراجعة")}const d=e.target.closest("[data-review-phrase]");if(d){addReview("p:"+d.dataset.reviewPhrase,d.dataset.reviewPhrase);toast("أُضيفت للمراجعة")}});
 function toggleFav(k){state.favorites=state.favorites.includes(k)?state.favorites.filter(x=>x!==k):state.favorites.concat(k);save();renderDashboard()}
 function addReview(k,text){state.review[k]=state.review[k]||{text:text,due:Date.now(),interval:0,ease:2.5};save()}
 function renderGrammar(){document.getElementById("grammarGrid").innerHTML=grammar.map((g,i)=>'<div class="grammar-card" data-grammar="'+i+'"><span class="pill">'+g.level+'</span><h3>'+g.title+'</h3><p class="de">'+g.en+'</p><p>'+g.desc+'</p></div>').join("");document.querySelectorAll("[data-grammar]").forEach(c=>c.onclick=()=>showGrammar(+c.dataset.grammar))}
 function showGrammar(i){const g=grammar[i];const el=document.getElementById("grammarDetail");el.innerHTML='<div class="grammar-detail"><span class="pill">'+g.level+'</span><h2>'+g.title+' · <span class="de">'+g.en+'</span></h2><p>'+g.body+'</p><table>'+g.table.map((r,j)=>'<tr>'+r.map(cell=>j===0?'<th>'+cell+'</th>':'<td>'+cell+'</td>').join("")+'</tr>').join("")+'</table><div class="notice"><b>مثال:</b> <span class="de">'+g.example+'</span></div><button class="mini" data-speak="'+g.example.split(" — ")[0]+'">🔊 استمع للمثال</button></div>';el.scrollIntoView({behavior:"smooth"})}
-function renderConversations(){document.getElementById("conversations").innerHTML=conversations.map(c=>'<div class="conversation"><h3>'+c.title+'</h3><div class="dialogue">'+c.lines.map((l,i)=>'<div class="bubble '+(i%2?'right':'')+'"><b>'+l[0]+'</b><div class="de">'+l[1]+'</div><small>'+l[2]+'</small><button class="mini" data-speak="'+l[1]+'">🔊</button></div>').join("")+'</div></div>').join("")}
+
+let activeConversationTopic="";
+function renderConversationFilters(){
+ const box=document.getElementById("conversationFilters");if(!box)return;
+ const topics=[...new Set(conversations.map(c=>c.topic))];
+ box.innerHTML='<button class="convo-filter '+(!activeConversationTopic?'active':'')+'" data-conversation-topic="">كل المجالات</button>'+topics.map(t=>'<button class="convo-filter '+(activeConversationTopic===t?'active':'')+'" data-conversation-topic="'+t+'">'+t+'</button>').join("");
+ box.querySelectorAll("[data-conversation-topic]").forEach(btn=>btn.onclick=()=>{activeConversationTopic=btn.dataset.conversationTopic;renderConversations()});
+}
+function renderConversations(){
+ renderConversationFilters();
+ const list=activeConversationTopic?conversations.filter(c=>c.topic===activeConversationTopic):conversations;
+ document.getElementById("conversations").innerHTML=list.map(c=>'<article class="conversation"><h3><span>'+c.icon+' '+c.title+'</span><span class="pill">'+c.level+' · '+c.lines.length+' جمل</span></h3><div class="dialogue">'+c.lines.map((l,i)=>'<div class="bubble '+(i%2?'right':'')+'"><b>'+l[0]+'</b><div class="de">'+l[1]+'</div><small>'+l[2]+'</small><div class="card-actions"><button class="mini" data-speak="'+l[1].replace(/"/g,'&quot;')+'">🔊 1x</button><button class="mini" data-speak-rate="'+l[1].replace(/"/g,'&quot;')+'" data-rate=".75">🐢 0.75x</button></div></div>').join("")+'</div><div class="card-actions"><button class="mini" data-dialogue-all="'+conversations.indexOf(c)+'">▶ استمع إلى الحوار كاملاً</button></div></article>').join("")||'<div class="empty">لا توجد محادثات في هذا المجال بعد.</div>';
+}
+function speakDialogue(lines){
+ if(!("speechSynthesis" in window)){toast("ميزة النطق غير مدعومة في هذا المتصفح");return}
+ speechSynthesis.cancel();
+ lines.forEach((line,index)=>{const utterance=new SpeechSynthesisUtterance(line[1]);utterance.lang="de-DE";utterance.rate=0.88;const voices=speechSynthesis.getVoices();const voice=voices.find(v=>v.lang==="de-DE")||voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith("de"));if(voice)utterance.voice=voice;speechSynthesis.speak(utterance)});
+}
+function renderTrendContent(){
+ const tw=document.getElementById("trendWords"),td=document.getElementById("trendDialogue");if(!tw||!td)return;
+ const chosen=trendTerms;
+ tw.innerHTML='<div class="word-grid">'+chosen.map(wordCard).join("")+'</div>';
+ const dialogue=conversations.find(c=>c.topic.startsWith("موضوع الساعة"));
+ if(!dialogue){td.innerHTML='<div class="empty">الحوار غير متاح حالياً.</div>';return}
+ td.innerHTML=dialogue.lines.map((line,i)=>'<div class="bubble '+(i%2?'right':'')+'"><b>'+line[0]+'</b><div class="de">'+line[1]+'</div><small>'+line[2]+'</small><div class="card-actions"><button class="mini" data-speak="'+line[1].replace(/"/g,'&quot;')+'">🔊 استمع</button><button class="mini" data-speak-rate="'+line[1].replace(/"/g,'&quot;')+'" data-rate=".75">🐢 ببطء</button></div></div>').join("")+'<button class="btn primary" data-dialogue-all="'+conversations.indexOf(dialogue)+'">▶ استمع إلى الحوار كاملاً</button>';
+}
+
 const listeningText="Guten Tag! Ich heiße Lina und wohne in München. Jeden Morgen fahre ich mit dem Bus zur Arbeit. In meiner Freizeit lese ich gern und treffe meine Freunde.";
 function renderListening(){document.getElementById("listeningPanel").innerHTML='<span class="pill">A1 · Alltag</span><h3>Ein normaler Tag</h3><p class="meta">استمع إلى النص مرتين، ثم أجب عن السؤال.</p><button class="btn primary" id="listenPlay">▶ تشغيل المقطع</button> <button class="btn secondary" id="listenSlow">0.75x ببطء</button><details style="margin-top:16px"><summary>إظهار النص الألماني والترجمة</summary><p class="de" style="direction:ltr;text-align:left">'+listeningText+'</p><p>مرحباً! اسمي لينا وأعيش في ميونخ. أذهب كل صباح إلى العمل بالحافلة. في وقت فراغي أحب القراءة وألتقي أصدقائي.</p></details><div class="notice"><b>سؤال الفهم:</b> Wie fährt Lina zur Arbeit?</div><button class="quiz-option" data-listen-answer="صح">Mit dem Bus.</button><button class="quiz-option" data-listen-answer="خطأ">Mit dem Zug.</button><p id="listenFeedback" class="meta"></p>';document.getElementById("listenPlay").onclick=()=>speak(listeningText,1);document.getElementById("listenSlow").onclick=()=>speak(listeningText,.75);document.querySelectorAll("[data-listen-answer]").forEach(b=>b.onclick=()=>document.getElementById("listenFeedback").textContent=b.dataset.listenAnswer==="صح"?"Sehr gut! إجابة صحيحة.":"حاول مرة أخرى واستمع جيداً.") }
 const sounds=[["ä","قريب من صوت e في بعض الكلمات","Mädchen"],["ö","صوت بين o وe مع تدوير الشفتين","schön"],["ü","قريب من i مع تدوير الشفتين","Tür"],["ch","صوت احتكاكي يختلف حسب الحرف السابق","ich / Buch"],["sch","مثل ش","Schule"],["sp / st","في بداية الكلمة غالباً شْب / شْت","spielen / Straße"],["ß","مثل ss ويأتي بعد حركة طويلة غالباً","Straße"]];
@@ -582,6 +697,6 @@ document.getElementById("importData").onclick=()=>document.getElementById("impor
 document.getElementById("resetProgress").onclick=()=>{if(confirm("هل تريد مسح التقدم والمفضلة والمراجعات المحفوظة على هذا المتصفح؟")){state={favorites:[],review:{},done:[],dark:state.dark,quizBest:0,level:"A0"};save();renderLevels();renderDashboard();toast("تمت إعادة الضبط")}};
 document.getElementById("checkWriting").onclick=()=>{const t=document.getElementById("writingText").value.trim(),f=document.getElementById("writingFeedback");let notes=[];if(!t)notes.push("اكتب بعض الجمل أولاً.");else{if(!/[.!?]$/.test(t))notes.push("ضع علامة ترقيم في نهاية النص.");if(!/\b(ich|du|er|sie|wir|Sie)\b/i.test(t))notes.push("تأكد من وجود فاعل واضح مثل ich أو wir.");if(!/\b(bin|bist|ist|sind|habe|hat|lerne|lernst|lernen|komme|kommt)\b/i.test(t))notes.push("راجع وجود فعل مصرف في الجملة الألمانية.");if(t.split(/\s+/).length<8)notes.push("جرّب كتابة فقرة أطول من جملتين.");}f.textContent=notes.length?notes.join(" "):"ممتاز كبداية! راجع الحروف الكبيرة للأسماء وترتيب الفعل، ثم اطلب من مدرس مراجعة النص للتأكد من الدقة.";f.classList.remove("hidden")};
 document.getElementById("homeReview").innerHTML='<b>راجع يومياً لمدة 10 دقائق</b><p class="meta">أضف الكلمات والجمل الصعبة إلى المراجعة، وسينظم النظام مواعيد تكرارها.</p><button class="btn secondary" data-page="review">ابدأ المراجعة</button>';
-renderLevels();renderWords();renderPhrases();renderGrammar();renderConversations();renderListening();renderQuiz();updateStats();renderDashboard();
+renderLevels();initWordFilters();initPhraseFilters();renderWords();renderPhrases();renderGrammar();renderConversations();renderTrendContent();renderListening();renderQuiz();updateStats();renderDashboard();
 </script>
 </body></html>
