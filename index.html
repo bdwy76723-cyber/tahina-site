@@ -222,7 +222,7 @@ body.dark .topbar{background:rgba(25,32,47,.93)}
 </section>
 
 <section class="page" id="page-vocabulary">
- <div class="section"><div class="section-head"><div><span class="kicker">GERMAN WORD BANK</span><h2>قاموس المفردات الألمانية</h2><p>ابدأ بمجموعة الكلمات التعليمية المتاحة، وابحث حسب الكلمة أو المستوى أو النوع.</p></div><span class="pill" id="wordCount"></span></div>
+ <div class="section"><div class="section-head"><div><span class="kicker">GERMAN WORD BANK</span><h2>قاموس المفردات الألمانية</h2><p>قاموس واحد يجمع الكلمات الألمانية ومعانيها العربية، مع رسومات توضيحية ونطق صوتي قابل للإعادة. نضيف المحتوى على دفعات حتى يكتمل 5000 مدخل.</p></div><span class="pill" id="wordCount">الدفعة الأولى · 150 كلمة جديدة</span></div>
   <div class="toolbar"><input class="field search" id="wordSearch" placeholder="ابحث بالألمانية أو العربية..."><select class="field" id="wordLevel"><option value="">كل المستويات</option><option>A0</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option></select><select class="field" id="wordType"><option value="">كل الأنواع</option><option value="اسم">أسماء</option><option value="فعل">أفعال</option><option value="صفة">صفات</option><option value="ظرف">ظروف</option><option value="تعبير">تعبيرات</option></select><select class="field" id="wordTopic"><option value="">كل المجالات</option></select><button class="btn secondary" id="showFavWords">⭐ المفضلة</button><button class="btn secondary" id="showAllWords">عرض الكل</button></div>
   <div class="daily-trend-strip"><span class="dt-icon">🚕</span><div class="dt-copy"><b>موضوع الساعة: Robotaxis in Berlin</b><small>تعلم كلمات التقنية والسيارات والنقل من خبر ألماني حديث.</small></div><button data-page="trending">افتح الموضوع</button></div><div class="word-grid" id="wordGrid"></div><div id="wordPagination"></div>
  </div>
@@ -293,6 +293,7 @@ body.dark .topbar{background:rgba(25,32,47,.93)}
 </main>
 <footer class="footer"><div class="wrap"><b>Deutsch Akademie</b><p>منصة عربية لتعلّم الألمانية تدريجياً. المحتوى الحالي هو نواة تعليمية أولية قابلة للتوسّع والمراجعة.</p><span>© 2026 Deutsch Akademie · Learning by doing</span></div></footer>
 <div class="toast" id="toast"></div>
+<script src="vocabulary-5000.js"></script>
 <script>
 const words = [
 {de:"Hallo",ar:"مرحباً",type:"تعبير",level:"A0",topic:"التحيات",ex:"Hallo! Wie geht es dir?",exar:"مرحباً! كيف حالك؟"},
@@ -332,7 +333,7 @@ const words = [
 {de:"die Wechselwirkung",article:"die",plural:"Wechselwirkungen",ar:"التفاعل المتبادل",type:"اسم",level:"C1",topic:"أكاديمي",ex:"Die Wechselwirkung beider Faktoren ist komplex.",exar:"التفاعل المتبادل بين العاملين معقد."},
 {de:"infolgedessen",ar:"ونتيجة لذلك",type:"ظرف",level:"C1",topic:"الروابط",ex:"Die Nachfrage stieg; infolgedessen erhöhten sich die Preise.",exar:"ارتفع الطلب؛ ونتيجة لذلك زادت الأسعار."},
 {de:"die Auseinandersetzung",article:"die",plural:"Auseinandersetzungen",ar:"النقاش / المواجهة الفكرية",type:"اسم",level:"C1",topic:"أكاديمي",ex:"Eine kritische Auseinandersetzung ist notwendig.",exar:"من الضروري إجراء نقاش نقدي."}
-];
+].concat(window.DE_EXTRA_WORDS || []);
 const phrases = [
 {de:"Wie heißt du?",ar:"ما اسمك؟",level:"A0",topic:"التعارف",rule:"السؤال عن الاسم: Wie + فعل + فاعل؟"},
 {de:"Ich heiße Ahmed.",ar:"اسمي أحمد.",level:"A0",topic:"التعارف",rule:"الفعل heißen مع ich يصبح heiße."},
