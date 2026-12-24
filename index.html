@@ -136,6 +136,45 @@ body.dark .topbar{background:rgba(25,32,47,.93)}
 .article.der{background:#48647c}.article.die{background:#b45a70}.article.das{background:#438772}
 .card-actions .mini{background:var(--surface)}
 .daily-trend-strip{margin:18px 0}
+
+.course-intro{background:linear-gradient(120deg,#202b3d,#3a4d63);color:#fff;border-radius:22px;padding:22px;margin:14px 0 18px}
+.course-intro h3{margin:0 0 7px;font-size:19px}.course-intro p{margin:0;color:#e4eaf1;font-size:12px;line-height:1.9}
+.course-units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:17px}
+.course-unit{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:15px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;text-align:right;color:var(--ink);transition:.18s}
+.course-unit:hover{border-color:var(--red);transform:translateY(-2px);box-shadow:var(--shadow)}
+.course-unit .unit-icon{font-size:27px;flex:0 0 32px}.course-unit b{display:block;font-size:13px}.course-unit small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.course-unit .unit-status{margin-right:auto;color:var(--green);font-size:11px;font-weight:800}
+.course-lesson{margin-top:18px;padding:20px;border:1px solid var(--line);border-radius:22px;background:var(--surface)}
+.course-lesson h2{font-size:22px;margin:4px 0 8px}.course-lesson .goal{color:var(--muted);font-size:13px}
+.course-grammar{background:var(--surface2);padding:15px;border-radius:15px;margin:15px 0;line-height:1.9}
+.course-subhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 11px}
+.course-subhead h3{font-size:17px;margin:0}.course-subhead small{color:var(--muted);font-size:10px}
+.course-vocab,.course-sentences{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.course-card{border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden;min-width:0}
+.course-picture{height:94px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f4ead8,#fff9ef);font-size:43px;position:relative}
+.course-picture:after{content:"";position:absolute;width:72px;height:72px;border:1px solid #c39a5666;border-radius:50%}
+.course-card-body{padding:12px}.course-de{font:800 15px "Noto Sans German",Manrope,sans-serif;direction:ltr;text-align:left;color:var(--german);overflow-wrap:anywhere}
+.course-ar{font-size:12px;font-weight:800;color:var(--arabic);margin-top:5px;line-height:1.7}
+.course-audio{display:flex;gap:6px;padding:0 10px 10px;flex-wrap:wrap}
+.course-audio button{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:9px;padding:6px 8px;font-size:10px;font-weight:800}
+.course-dialogues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.course-dialogue{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--surface)}
+.course-dialogue h4{margin:0 0 8px;font-size:13px}.course-line{padding:9px 0;border-bottom:1px solid var(--line)}
+.course-line:last-child{border-bottom:0}.course-line b{font-size:10px;color:var(--muted);display:block}
+.course-line .de{font:700 13px/1.7 "Noto Sans German",Manrope,sans-serif;color:var(--german);direction:ltr;text-align:left}
+.course-line .ar{font-size:11px;color:var(--arabic);font-weight:700}
+.course-quiz{border:1px solid var(--line);border-radius:16px;padding:15px;margin-top:20px;background:var(--surface)}
+.course-quiz h3{margin:0 0 9px;font-size:15px}.course-option{display:block;width:100%;text-align:right;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:7px 0;color:var(--ink);font-weight:700;font-size:12px}
+.course-option.correct{border-color:var(--green);background:#408b7815}.course-option.wrong{border-color:var(--red);background:#bf4b5515}
+.course-feedback{font-size:12px;font-weight:800;min-height:22px}
+.alphabet-gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:15px 0}
+.letter-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:center;padding-bottom:9px}
+.letter-card .letter-visual{height:70px;background:linear-gradient(135deg,#f3e6ce,#fff8eb);display:grid;place-items:center;font-size:36px}
+.letter-card .letter-symbol{font:700 18px Manrope;color:var(--ink);margin:6px 0 0}
+.letter-card .letter-word{font:800 12px "Noto Sans German",Manrope;color:var(--german);direction:ltr}
+.letter-card .letter-ar{font-size:10px;color:var(--arabic);font-weight:800}
+@media(max-width:760px){.course-units,.course-dialogues{grid-template-columns:1fr}.course-vocab,.course-sentences{grid-template-columns:repeat(2,minmax(0,1fr))}.alphabet-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.course-lesson{padding:14px}}
+
 </style>
 </head>
 <body>
@@ -481,14 +520,48 @@ const levels = [
 {code:"B2",name:"فوق المتوسط",desc:"النقاشات والمقالات واللغة المهنية.",goal:"تفهم الأفكار الرئيسة لنصوص معقدة وتتفاعل بطلاقة نسبية."},
 {code:"C1",name:"متقدم",desc:"النصوص المعقدة واللغة الأكاديمية والاحترافية.",goal:"تستخدم اللغة بمرونة ودقة في السياقات الاجتماعية والأكاديمية والمهنية."}
 ];
-const lessonTitles = {
-A0:["الأبجدية الألمانية","الحروف المتحركة ä ö ü و ß","التحيات والتعارف","الأرقام من 0 إلى 20","الضمائر وفعل sein"],
-A1:["تقديم النفس والبيانات الشخصية","الأسرة والأصدقاء","الأدوات der / die / das","تصريف الأفعال في Präsens","الوقت والروتين اليومي"],
-A2:["في المطعم والتسوق","الاتجاهات والمواصلات","Perfekt للماضي","الأفعال المنفصلة","حروف الجر الأساسية"],
-B1:["التعبير عن الرأي والأسباب","الجمل الفرعية weil و dass","Perfekt و Präteritum","كتابة رسالة رسمية","Konjunktiv II للطلبات والافتراض"],
-B2:["المبني للمجهول Passiv","نهايات الصفات المتقدمة","Relativsätze","الروابط المنطقية والمناقشة","اللغة المهنية وكتابة المقال"],
-C1:["Konjunktiv I والنقل غير المباشر","Nominalstil والأسلوب الأكاديمي","التراكيب المتقدمة","الفروق الأسلوبية والسياقات","حجج دقيقة ونقاش متخصص"]
+
+const courseSpecs={
+A0:[
+["الأبجدية الألمانية · Das Alphabet","التعرف على الحروف الـ26 والحروف الإضافية ä وö وü وß وربط كل حرف بكلمة مصوّرة.","الحروف الكبيرة والصغيرة، أسماء الحروف، الفرق بين اسم الحرف وصوته داخل الكلمة.",["الأبجدية","أساسيات"],"🔤",true],
+["الأصوات والتركيبات · Laute","تمييز الأصوات الألمانية الشائعة وسماع الكلمات بوضوح.","ei / ie / eu / äu / sch / ch، الحركات الطويلة والقصيرة.",["التعلم","أساسيات"],"👂"],
+["التحيات والتعارف الأولي · Begrüßungen","استخدام التحيات والوداع والشكر والاعتذار في مواقف بسيطة.","التحية الرسمية وغير الرسمية، du وSie، السؤال عن الحال.",["التحيات","التعارف"],"👋"],
+["تقديم النفس · Sich vorstellen","ذكر الاسم والبلد والمدينة والعمر واللغة.","sein وheißen وkommen وwohnen، وأسئلة W-Fragen.",["التعارف","أساسيات"],"🪪"],
+["الأرقام والتاريخ والوقت · Zahlen","فهم الأرقام الأساسية وذكر العمر ورقم الهاتف واليوم والتاريخ.","الأرقام 0–100، أيام الأسبوع والشهور، am / im، الساعة.",["الوقت","أساسيات"],"🔢"],
+["الضمائر وsein وhaben","استخدام الضمائر وتصريف sein وhaben في جمل قصيرة.","الضمائر الشخصية وتصريف sein وhaben في Präsens.",["أساسيات","العائلة"],"🧩"],
+["أدوات التعريف والأشياء · Artikel","التعرف إلى جنس الاسم وأدوات التعريف والنكرة.","der / die / das، ein / eine، الجمع die.",["المنزل","الدراسة"],"📦"],
+["الأسئلة والنفي · Fragen und Negation","طرح أسئلة قصيرة ونفي الجمل والأسماء.","W-Fragen، أسئلة نعم/لا، nicht وkein.",["التواصل","التعارف"],"❓"]
+],
+A1:[
+["التحيات والتعارف · Begrüßungen","التعارف وتقديم معلومات شخصية وطرح الأسئلة المناسبة.","du وSie، Präsens، W-Fragen، الأرقام والتاريخ، sein وheißen وkommen.",["التعارف","التحيات"],"👋"],
+["العائلة والأشخاص · Familie","وصف أفراد الأسرة والعلاقات والصفات الشخصية الأساسية.","ضمائر الملكية mein / dein، sein وhaben، الصفات وأسئلة المهنة والعمر.",["الأسرة","العائلة"],"👨‍👩‍👧"],
+["البيت والسكن · Wohnen","وصف المنزل والغرف والأثاث ومواقع الأشياء.","der / die / das، mein / dein، in / auf / unter / neben / zwischen.",["المنزل","السكن"],"🏠"],
+["الطعام والشراب · Essen und Trinken","ذكر الطعام والشراب والطلب في المقهى والمطعم.","essen وtrinken وmöchten، النفي، الكميات والأعداد.",["الطعام","المطاعم"],"🍽️"],
+["التسوق والأسعار · Einkaufen","السؤال عن السعر والمقاس واللون وشراء الاحتياجات.","Akkusativ، ein / eine / einen، الألوان والأسعار.",["التسوق","الملابس"],"🛍️"],
+["الوقت والروتين · Tagesablauf","وصف اليوم والأنشطة والمواعيد.","Präsens، الفعل في المركز الثاني، الأفعال المنفصلة، ظروف التكرار.",["الوقت","الحياة اليومية"],"⏰"],
+["الاتجاهات والمواصلات · Orientierung","السؤال عن الأماكن ووسائل النقل وإعطاء الاتجاهات.","حروف الجر المكانية، Imperativ البسيط، fahren وgehen.",["المواصلات","السفر"],"🚌"],
+["الصحة والجسم · Gesundheit","تسمية أجزاء الجسم والتعبير عن أعراض بسيطة.","haben وsein، الأفعال المتعلقة بالصحة، الأمر والنصيحة البسيطة.",["الصحة","الطبيب"],"🩺"],
+["الهوايات والوقت الحر · Freizeit","التحدث عن الهوايات والتفضيلات والاتفاق على موعد.","gern / lieber، أفعال Präsens، أسئلة نعم/لا وW-Fragen.",["الهوايات","الحياة اليومية"],"🎸"],
+["مراجعة واختبار A1 · Prüfungstraining","دمج القراءة والاستماع والكتابة والمحادثة في مواقف مألوفة.","مراجعة Präsens وsein / haben وArtikel وAkkusativ وnicht / kein وImperativ.",["الدراسة","التواصل"],"📝"]
+],
+A2:[
+["الروتين اليومي والحياة اليومية · Alltag","وصف الروتين والعادات والتكرار وسرد أحداث حديثة.","immer / oft / manchmal / selten / nie، الأفعال المنفصلة، Perfekt مع haben وsein.",["الحياة اليومية","الوقت"],"📆"],
+["الملابس والموضة · Kleidung","وصف الملابس والمقاسات والألوان وإبداء الرأي.","مراجعة Akkusativ، Dativ مع mit / bei / zu، الصفات المقارنة.",["الملابس","التسوق"],"👕"],
+["المطعم والدعوات · Restaurant","طلب الطعام والتعبير عن التفضيل والحساسية وقبول الدعوات أو رفضها.","möchten وwürden gern، Modalverben، Dativ في تعبيرات شائعة.",["المطاعم","الطعام"],"🍽️"],
+["السكن والبحث عن شقة · Wohnungssuche","وصف الشقة وقراءة إعلان ومقارنة الخيارات.","Wechselpräpositionen مع Dativ للمكان وAkkusativ للاتجاه، المقارنة.",["السكن","المنزل"],"🏢"],
+["الصحة وزيارة الطبيب · Gesundheit","وصف أعراض محددة والتواصل مع الطبيب والصيدلي.","الأفعال الانعكاسية sich fühlen / sich waschen، Modalverben للنصيحة.",["الصحة","الطبيب"],"🩺"],
+["السفر والعطلات · Reisen","التخطيط لرحلة وحجز سكن ووسيلة نقل وسرد تجربة ماضية.","Perfekt مع haben وsein، حروف الجر الزمنية والمكانية.",["السفر","المواصلات"],"🧳"],
+["العمل والتدريب المهني · Arbeit","وصف الوظيفة والدراسة والمهام اليومية والخطط القريبة.","Präsens للمستقبل، Modalverben، Perfekt للتجارب، الأسئلة الرسمية.",["العمل","الدراسة"],"💼"],
+["الهوايات والعلاقات · Freizeit","وصف الهوايات والعلاقات والمشاعر والتفضيلات والأسباب.","weil وdass وwenn، الفعل في نهاية الجملة التابعة، المقارنة.",["الهوايات","العائلة"],"💬"],
+["المدينة والخدمات · Stadt","التعامل مع الخدمات وطلب المساعدة وتقديم شكوى بسيطة.","Dativ مع aus / bei / mit / zu، Modalverben، weil، الطلب المهذب.",["المدينة","الخدمات"],"🏙️"],
+["المراجعة واختبار A2 · Prüfungstraining","دمج المهارات الأربع في مواقف الحياة اليومية ومحاكاة شكل الاختبار.","مراجعة Akkusativ / Dativ، Wechselpräpositionen، Perfekt، Reflexiv، weil / dass / wenn، Modalverben، Komparativ.",["الدراسة","العمل","السفر"],"📝"]
+]
 };
+const lessonTitles=Object.fromEntries(Object.entries(courseSpecs).map(([level,units])=>[level,units.map(u=>u[0])]));
+const alphabetCards=[
+["A a","Apfel","تفاحة","🍎"],["B b","Ball","كرة","⚽"],["C c","Computer","حاسوب","💻"],["D d","Dame","سيدة","👩"],["E e","Elefant","فيل","🐘"],["F f","Fisch","سمكة","🐟"],["G g","Gabel","شوكة","🍴"],["H h","Haus","بيت","🏠"],["I i","Igel","قنفذ","🦔"],["J j","Jacke","سترة","🧥"],["K k","Katze","قطة","🐈"],["L l","Löwe","أسد","🦁"],["M m","Mond","قمر","🌙"],["N n","Nase","أنف","👃"],["O o","Orange","برتقالة","🍊"],["P p","Pferd","حصان","🐎"],["Q q","Qualle","قنديل بحر","🪼"],["R r","Regenbogen","قوس قزح","🌈"],["S s","Sonne","شمس","☀️"],["T t","Tiger","نمر","🐅"],["U u","Uhr","ساعة","⏰"],["V v","Vogel","طائر","🐦"],["W w","Wasser","ماء","💧"],["X x","Xylophon","إكسيليفون","🎼"],["Y y","Yacht","يخت","⛵"],["Z z","Zebra","حمار وحشي","🦓"],["Ä ä","Ähre","سنبلة قمح","🌾"],["Ö ö","Öl","زيت","🛢️"],["Ü ü","Übung","تمرين","📖"],["ß","Straße","شارع","🛣️"]
+];
+
 const grammar = [
 {title:"الأدوات وجنس الاسم",en:"Artikel & Genus",level:"A1",desc:"متى تستخدم der وdie وdas؟",body:"كل اسم ألماني له جنس نحوي يجب حفظه مع الكلمة. الأداة تتغير بحسب الحالة النحوية.",table:[["الجنس","أداة المعرفة","مثال"],["مذكر","der","der Tisch"],["مؤنث","die","die Lampe"],["محايد","das","das Buch"],["جمع","die","die Bücher"]],example:"Der Tisch ist neu. — الطاولة جديدة."},
 {title:"Nominativ",en:"حالة الفاعل",level:"A1",desc:"من يقوم بالفعل؟",body:"تستخدم حالة Nominativ مع الفاعل، ومع بعض الأفعال مثل sein وwerden وbleiben.",table:[["الجنس","أداة معرفة","أداة نكرة"],["مذكر","der","ein"],["مؤنث","die","eine"],["محايد","das","ein"],["جمع","die","—"]],example:"Der Mann lernt Deutsch. — الرجل يتعلم الألمانية."},
@@ -582,24 +655,49 @@ const lessonContent={
 "A1-3":{objective:"تصرف الأفعال المنتظمة في زمن الحاضر Präsens.",explain:"احذف -en من مصدر الفعل مثل lernen لتحصل على الجذر lern-. أضف النهايات: ich -e، du -st، er/sie/es -t، wir -en، ihr -t، sie/Sie -en.",table:[["الضمير","النهاية","lernen"],["ich","-e","lerne"],["du","-st","lernst"],["er/sie/es","-t","lernt"],["wir","-en","lernen"],["ihr","-t","lernt"],["sie/Sie","-en","lernen"]],example:"Du lernst jeden Tag Deutsch. — أنت تدرس الألمانية كل يوم.",q:"أكمل: Er ___ Deutsch.",options:["lerne","lernst","lernt"],answer:2},
 "A1-4":{objective:"تسأل عن الوقت وتصف روتينك اليومي بجمل بسيطة.",explain:"للسؤال عن الوقت قل Wie spät ist es؟. نستخدم um مع وقت محدد: um sieben Uhr. عند تقديم ظرف الزمن يبقى الفعل المصرف في المركز الثاني.",table:[["الألمانية","العربية"],["um sieben Uhr","في السابعة"],["am Morgen","في الصباح"],["am Nachmittag","بعد الظهر"],["am Abend","في المساء"],["aufstehen","يستيقظ"],["frühstücken","يتناول الإفطار"]],example:"Um sieben Uhr stehe ich auf. — أستيقظ في الساعة السابعة.",q:"أي تعبير يعني «في الساعة الثامنة»؟",options:["am acht Uhr","um acht Uhr","in acht Uhr"],answer:1}
 };
+
+function courseSafe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function openLevel(code){
- const l=levels.find(x=>x.code===code);state.level=code;save();
+ const lvl=levels.find(x=>x.code===code),specs=courseSpecs[code]||[];
+ state.level=code;save();
  const box=document.getElementById("levelLessons");box.classList.remove("hidden");
- box.innerHTML='<span class="pill">'+code+'</span><h3>'+l.name+'</h3><p class="meta">'+l.goal+'</p><div class="lesson-list">'+lessonTitles[code].map((t,i)=>{const done=state.done.includes(code+"-"+i);return '<div class="lesson '+(done?'done':'')+'"><span class="lesson-no">'+(done?'✓':i+1)+'</span><div class="lesson-info"><b>'+t+'</b><small>'+code+' · درس تدريبي</small></div><button class="mini" data-open-lesson="'+code+'-'+i+'">'+(done?'مراجعة الدرس':'افتح الدرس')+'</button></div>'}).join("")+'</div><div id="lessonStage"></div><div class="notice">هدف المستوى: '+l.goal+'</div>';
+ box.innerHTML='<div class="course-intro"><h3>'+code+' · '+courseSafe(lvl?.name||"")+'</h3><p>'+courseSafe(lvl?.goal||"")+'</p><p style="margin-top:6px">اختر وحدة لعرض الكلمات والجمل المصوّرة والترجمة والنطق والحوارات والاختبار القصير.</p></div><div class="course-units">'+specs.map((u,i)=>'<button class="course-unit" data-course-unit="'+code+'-'+i+'"><span class="unit-icon">'+u[4]+'</span><span><b>'+courseSafe(u[0])+'</b><small>'+courseSafe(u[1])+'</small></span><span class="unit-status">'+(state.done.includes(code+"-"+i)?"✓ مكتمل":"افتح ←")+'</span></button>').join("")+'</div><div id="courseUnitStage"></div>';
+ box.querySelectorAll("[data-course-unit]").forEach(b=>b.onclick=()=>openCourseUnit(b.dataset.courseUnit));
  box.scrollIntoView({behavior:"smooth"});
- box.querySelectorAll("[data-open-lesson]").forEach(btn=>btn.onclick=()=>openLesson(btn.dataset.openLesson));
 }
-function openLesson(id){
- const stage=document.getElementById("lessonStage");if(!stage)return;
- const d=lessonContent[id];
- if(!d){stage.innerHTML='<div class="notice"><b>هذا الدرس ضمن خطة التوسّع التالية.</b><br>عنوانه موجود في المسار، لكن محتواه التفصيلي لم يُنشر بعد. لن نضع علامة إكمال على درس لم تتم إضافته ومراجعته.</div>';stage.scrollIntoView({behavior:"smooth"});return}
- const parts=id.split("-"),code=parts[0],idx=Number(parts[1]);
- stage.innerHTML='<div class="grammar-detail"><span class="pill">'+code+' · درس '+(idx+1)+'</span><h2>'+lessonTitles[code][idx]+'</h2><p><b>هدف الدرس:</b> '+d.objective+'</p><p>'+d.explain+'</p><table>'+d.table.map((r,j)=>'<tr>'+r.map(x=>j===0?'<th>'+x+'</th>':'<td>'+x+'</td>').join("")+'</tr>').join("")+'</table><div class="notice"><b>مثال:</b> <span class="de">'+d.example+'</span> <button class="mini" data-speak="'+d.example.split(" — ")[0]+'">🔊 استمع</button></div><h3>اختبر فهمك</h3><p>'+d.q+'</p><div id="lessonOptions">'+d.options.map((x,i)=>'<button class="quiz-option" data-lesson-answer="'+i+'">'+x+'</button>').join("")+'</div><p class="meta" id="lessonResult"></p><button class="btn primary hidden" id="completeLesson">تسجيل إكمال الدرس</button></div>';
- stage.querySelectorAll("[data-lesson-answer]").forEach(btn=>btn.onclick=()=>{stage.querySelectorAll("[data-lesson-answer]").forEach(x=>x.disabled=true);if(+btn.dataset.lessonAnswer===d.answer){btn.classList.add("correct");document.getElementById("lessonResult").textContent="إجابة صحيحة! يمكنك الآن تسجيل إكمال الدرس.";document.getElementById("completeLesson").classList.remove("hidden")}else{btn.classList.add("wrong");stage.querySelectorAll("[data-lesson-answer]")[d.answer].classList.add("correct");document.getElementById("lessonResult").textContent="راجع الشرح ثم أعد فتح الدرس للمحاولة مرة أخرى."}});
- document.getElementById("completeLesson").onclick=()=>{if(!state.done.includes(id))state.done.push(id);save();openLevel(code);toast("تم إكمال الدرس بنجاح")};
+function openCourseUnit(id){
+ const [code,n]=id.split("-"),index=Number(n),spec=courseSpecs[code]?.[index],stage=document.getElementById("courseUnitStage");if(!spec||!stage)return;
+ const allowed=code==="A0"?["A0"]:code==="A1"?["A0","A1"]:["A1","A2"];
+ const topics=spec[3].map(x=>x.toLowerCase());
+ const byTopic=(arr)=>arr.filter(x=>allowed.includes(x.level)&&topics.some(t=>String(x.topic||"").toLowerCase().includes(t)));
+ let vocab=byTopic(words);
+ if(vocab.length<6)vocab=vocab.concat(words.filter(x=>allowed.includes(x.level)&&!vocab.includes(x)));
+ vocab=vocab.slice(0,12);
+ let phrasesForUnit=byTopic(phrases);
+ if(phrasesForUnit.length<4)phrasesForUnit=phrasesForUnit.concat(phrases.filter(x=>allowed.includes(x.level)&&!phrasesForUnit.includes(x)));
+ phrasesForUnit=phrasesForUnit.slice(0,10);
+ const availableConvos=conversations.filter(c=>(allowed.includes(c.level)||code==="A0")&&topics.some(t=>(c.topic+" "+c.title).toLowerCase().includes(t)));
+ let dialogues=availableConvos.slice(0,2);
+ if(dialogues.length<2)dialogues=dialogues.concat(conversations.filter(c=>!dialogues.includes(c)&&allowed.includes(c.level)).slice(0,2-dialogues.length));
+ if(dialogues.length<2)dialogues=dialogues.concat(conversations.filter(c=>!dialogues.includes(c)).slice(0,2-dialogues.length));
+ const questionWord=vocab[0]||words[0],distractors=vocab.slice(1,3);
+ const correctAr=questionWord?.ar||"";
+ const opts=[correctAr,distractors[0]?.ar||"التحية",distractors[1]?.ar||"المنزل"];
+ const quizQuestion=questionWord?'ما معنى الكلمة الألمانية: '+questionWord.de+'؟':"اختر الإجابة الصحيحة.";
+ stage.innerHTML='<section class="course-lesson"><span class="pill">'+code+' · وحدة '+(index+1)+'</span><h2>'+courseSafe(spec[0])+'</h2><p class="goal">'+courseSafe(spec[1])+'</p><div class="course-grammar"><b>📘 القواعد والتركيز اللغوي</b><div>'+courseSafe(spec[2])+'</div></div>'+
+ (spec[5]?'<div class="course-subhead"><h3>الأبجدية المصوّرة · 30 بطاقة</h3><small>الحرف متوسط الحجم مع صورة وكلمة ومعنى</small></div><div class="alphabet-gallery">'+alphabetCards.map((x,i)=>'<article class="letter-card"><div class="letter-visual">'+x[3]+'</div><div class="letter-symbol">'+x[0]+'</div><div class="letter-word">'+x[1]+'</div><div class="letter-ar">'+x[2]+'</div><div class="course-audio"><button data-course-speak="'+x[0].split(" ")[0]+'" data-rate="1">🔊 الحرف</button><button data-course-speak="'+x[1]+'" data-rate=".8">🐢 الكلمة</button></div></article>').join("")+'</div>':'')+
+ '<div class="course-subhead"><h3>🧩 المفردات المصوّرة</h3><small>'+vocab.length+' بطاقة في هذه الوحدة</small></div><div class="course-vocab">'+vocab.map(w=>'<article class="course-card"><div class="course-picture">'+courseSafe(w.visual||visualFor(w.topic,w.de))+'</div><div class="course-card-body"><div class="course-de">'+courseSafe(w.de)+'</div><div class="course-ar">'+courseSafe(w.ar)+'</div></div><div class="course-audio"><button data-course-speak="'+courseSafe(w.de)+'" data-rate="1">🔊 طبيعي</button><button data-course-speak="'+courseSafe(w.de)+'" data-rate=".75">🐢 بطيء</button></div></article>').join("")+'</div>'+
+ '<div class="course-subhead"><h3>💬 الجمل العملية المصوّرة</h3><small>'+phrasesForUnit.length+' جملة في هذه الوحدة</small></div><div class="course-sentences">'+phrasesForUnit.map(p=>'<article class="course-card"><div class="course-picture">'+courseSafe(p.visual||visualFor(p.topic,p.de))+'</div><div class="course-card-body"><div class="course-de">'+courseSafe(p.de)+'</div><div class="course-ar">'+courseSafe(p.ar)+'</div></div><div class="course-audio"><button data-course-speak="'+courseSafe(p.de)+'" data-rate="1">🔊 طبيعي</button><button data-course-speak="'+courseSafe(p.de)+'" data-rate=".75">🐢 بطيء</button></div></article>').join("")+'</div>'+
+ '<div class="course-subhead"><h3>🎭 حوارات مرتبطة بالمواقف اليومية</h3><small>استماع للسطر أو تشغيل الحوار كاملًا</small></div><div class="course-dialogues">'+dialogues.map((c,di)=>'<article class="course-dialogue"><h4>'+courseSafe(c.title)+'</h4><div class="course-audio"><button data-dialogue-all="'+di+'">▶ تشغيل الحوار كاملًا</button></div>'+c.lines.map((line,li)=>'<div class="course-line"><b>'+courseSafe(line[0])+'</b><div class="de">'+courseSafe(line[1])+'</div><div class="ar">'+courseSafe(line[2])+'</div><div class="course-audio"><button data-dialogue-line="'+di+'" data-line="'+li+'" data-rate="1">🔊</button><button data-dialogue-line="'+di+'" data-line="'+li+'" data-rate=".75">🐢</button></div></div>').join("")+'</article>').join("")+'</div>'+
+ '<div class="course-quiz"><h3>اختبار قصير</h3><p>'+courseSafe(quizQuestion)+'</p>'+opts.map((x,oi)=>'<button class="course-option" data-course-answer="'+oi+'">'+courseSafe(x)+'</button>').join("")+'<div class="course-feedback" id="courseFeedback"></div></div>'+
+ '<button class="btn primary" id="courseComplete" style="margin-top:15px">'+(state.done.includes(id)?"✓ مكتمل":"تسجيل إكمال الوحدة")+'</button></section>';
+ stage.querySelectorAll("[data-course-speak]").forEach(b=>b.onclick=()=>speak(b.dataset.courseSpeak,Number(b.dataset.rate)||1));
+ stage.querySelectorAll("[data-dialogue-line]").forEach(b=>{const c=dialogues[Number(b.dataset.dialogueLine)],line=c?.lines[Number(b.dataset.line)];b.onclick=()=>line&&speak(line[1],Number(b.dataset.rate)||1)});
+ stage.querySelectorAll("[data-dialogue-all]").forEach(b=>b.onclick=()=>speakDialogue(dialogues[Number(b.dataset.dialogueAll)].lines.map(x=>[x[0],x[1]])));
+ stage.querySelectorAll("[data-course-answer]").forEach(b=>b.onclick=()=>{stage.querySelectorAll("[data-course-answer]").forEach(x=>{x.disabled=true;x.classList.remove("correct","wrong")});const yes=Number(b.dataset.courseAnswer)===0;b.classList.add(yes?"correct":"wrong");document.getElementById("courseFeedback").textContent=yes?"إجابة صحيحة!":"ليست الإجابة الصحيحة. راجع معنى الكلمة ثم أعد المحاولة."});
+ document.getElementById("courseComplete").onclick=()=>{if(!state.done.includes(id))state.done.push(id);save();openLevel(code);toast("تم حفظ تقدمك في الوحدة")};
  stage.scrollIntoView({behavior:"smooth"});
 }
-
 
 const verbInfo={
 "sein":{present:"ich bin · du bist · er ist · wir sind · ihr seid · sie sind",preterite:"war",perfect:"ist gewesen",kind:"غير منتظم"},
