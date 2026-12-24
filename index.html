@@ -290,6 +290,168 @@ const phrases = [
 {de:"Es lässt sich nicht ausschließen, dass weitere Maßnahmen erforderlich sind.",ar:"لا يمكن استبعاد أن هناك حاجة إلى إجراءات إضافية.",level:"C1",topic:"العمل",rule:"تعبير رسمي مع جملة فرعية بـ dass."},
 {de:"Angesichts der aktuellen Lage ist eine Neubewertung sinnvoll.",ar:"في ضوء الوضع الحالي، من المفيد إعادة التقييم.",level:"C1",topic:"العمل",rule:"أسلوب اسمي رسمي (Nominalstil)."}
 ];
+
+const extraWords=[
+["der Schlüssel","der","Schlüssel","المفتاح","اسم","A1","المنزل","🔑","Wo ist mein Schlüssel?","أين مفتاحي؟"],
+["die Wohnung","die","Wohnungen","الشقة","اسم","A1","السكن","🏠","Die Wohnung hat zwei Zimmer.","تحتوي الشقة على غرفتين."],
+["das Badezimmer","das","Badezimmer","الحمّام","اسم","A1","المنزل","🛁","Das Badezimmer ist neben dem Schlafzimmer.","الحمّام بجوار غرفة النوم."],
+["der Kühlschrank","der","Kühlschränke","الثلاجة","اسم","A1","المنزل","🧊","Die Milch steht im Kühlschrank.","الحليب موجود في الثلاجة."],
+["die Steckdose","die","Steckdosen","مقبس الكهرباء","اسم","A2","المنزل","🔌","Die Steckdose ist hinter dem Schreibtisch.","مقبس الكهرباء خلف المكتب."],
+["das Werkzeug","das","Werkzeuge","الأدوات","اسم","A2","السيارات","🧰","Der Mechaniker braucht gutes Werkzeug.","يحتاج الميكانيكي إلى أدوات جيدة."],
+["der Schraubenschlüssel","der","Schraubenschlüssel","مفتاح الربط","اسم","B1","السيارات","🔧","Mit dem Schraubenschlüssel löst er die Mutter.","يفك الصامولة باستخدام مفتاح الربط."],
+["die Werkbank","die","Werkbänke","منضدة العمل","اسم","B1","السيارات","🛠️","Die Ersatzteile liegen auf der Werkbank.","قطع الغيار موجودة على منضدة العمل."],
+["die Versicherung","die","Versicherungen","التأمين","اسم","B1","العمل","🛡️","Die Versicherung übernimmt einen Teil der Kosten.","يتكفل التأمين بجزء من التكاليف."],
+["der Vertrag","der","Verträge","العقد","اسم","B1","العمل","📄","Bitte lesen Sie den Vertrag sorgfältig.","يرجى قراءة العقد بعناية."],
+["das Gehalt","das","Gehälter","الراتب","اسم","B1","العمل","💶","Das Gehalt wird am Monatsende überwiesen.","يُحوّل الراتب في نهاية الشهر."],
+["die Schicht","die","Schichten","نوبة العمل","اسم","A2","العمل","🕒","Meine Schicht beginnt um sechs Uhr.","تبدأ نوبة عملي في السادسة."],
+["der Kollege","der","Kollegen","زميل العمل","اسم","A1","العمل","👨‍💼","Mein Kollege erklärt mir die Aufgabe.","يشرح لي زميلي المهمة."],
+["die Kollegin","die","Kolleginnen","زميلة العمل","اسم","A1","العمل","👩‍💼","Meine Kollegin arbeitet im Büro.","تعمل زميلتي في المكتب."],
+["das Vorstellungsgespräch","das","Vorstellungsgespräche","مقابلة التوظيف","اسم","B1","العمل","🤝","Das Vorstellungsgespräch dauert etwa dreißig Minuten.","تستغرق مقابلة التوظيف نحو ثلاثين دقيقة."],
+["die Krankenversicherung","die","Krankenversicherungen","التأمين الصحي","اسم","B1","الصحة","🏥","In Deutschland ist eine Krankenversicherung wichtig.","التأمين الصحي مهم في ألمانيا."],
+["das Krankenhaus","das","Krankenhäuser","المستشفى","اسم","A2","الصحة","🏥","Das Krankenhaus ist rund um die Uhr geöffnet.","المستشفى مفتوح على مدار الساعة."],
+["der Schmerz","der","Schmerzen","الألم","اسم","A2","الصحة","🩹","Die Schmerzen sind seit gestern stärker.","الألم أصبح أشد منذ أمس."],
+["das Rezept","das","Rezepte","الوصفة الطبية","اسم","A2","الصحة","🧾","Der Arzt stellt ein Rezept aus.","يصدر الطبيب وصفة طبية."],
+["die Untersuchung","die","Untersuchungen","الفحص","اسم","B1","الصحة","🔬","Die Untersuchung findet am Vormittag statt.","يُجرى الفحص في الصباح."],
+["der Notfall","der","Notfälle","حالة الطوارئ","اسم","B1","الصحة","🚨","Bei einem Notfall rufen Sie den Rettungsdienst.","في حالة الطوارئ اتصل بخدمة الإسعاف."],
+["die Kreuzung","die","Kreuzungen","التقاطع","اسم","A2","المواصلات","🚦","An der nächsten Kreuzung biegen Sie links ab.","انعطف يساراً عند التقاطع التالي."],
+["die Haltestelle","die","Haltestellen","موقف الحافلة","اسم","A1","المواصلات","🚏","Die Haltestelle befindet sich vor dem Bahnhof.","يقع موقف الحافلة أمام محطة القطار."],
+["die Fahrkarte","die","Fahrkarten","تذكرة المواصلات","اسم","A1","السفر","🎫","Die Fahrkarte gilt für den ganzen Tag.","التذكرة صالحة طوال اليوم."],
+["die Verspätung","die","Verspätungen","التأخير","اسم","A2","السفر","⏰","Wegen des Wetters hat der Zug Verspätung.","القطار متأخر بسبب الطقس."],
+["der Führerschein","der","Führerscheine","رخصة القيادة","اسم","A2","السيارات","🪪","Zum Fahren braucht man einen gültigen Führerschein.","تحتاج إلى رخصة قيادة سارية للقيادة."],
+["die Fahrzeugdiagnose","die","Fahrzeugdiagnosen","تشخيص المركبة","اسم","B2","السيارات","🖥️","Die Fahrzeugdiagnose zeigt einen Fehler im System.","يُظهر تشخيص المركبة عطلاً في النظام."],
+["das Steuergerät","das","Steuergeräte","وحدة التحكم الإلكترونية","اسم","B2","السيارات","⚙️","Das Steuergerät speichert wichtige Informationen.","تخزن وحدة التحكم معلومات مهمة."],
+["der Elektromotor","der","Elektromotoren","المحرك الكهربائي","اسم","B1","السيارات","🔋","Ein Elektromotor wandelt elektrische Energie in Bewegung um.","يحوّل المحرك الكهربائي الطاقة الكهربائية إلى حركة."],
+["die Ladestation","die","Ladestationen","محطة الشحن","اسم","A2","السيارات","🔌","Die Ladestation befindet sich neben dem Parkplatz.","تقع محطة الشحن بجوار موقف السيارات."],
+["die Reichweite","die","Reichweiten","مدى السير","اسم","B2","السيارات","📏","Die Reichweite hängt von mehreren Faktoren ab.","يعتمد مدى السير على عدة عوامل."],
+["der Verkehr","der","—","حركة المرور","اسم","A2","المواصلات","🚦","Der Verkehr ist heute besonders dicht.","حركة المرور كثيفة بشكل خاص اليوم."],
+["die Baustelle","die","Baustellen","موقع البناء","اسم","A2","المدينة","🚧","Wegen der Baustelle ist die Straße gesperrt.","الشارع مغلق بسبب أعمال البناء."],
+["die Umgebung","die","Umgebungen","المحيط / البيئة المحيطة","اسم","B1","المدينة","🏙️","Die Sensoren erkennen Hindernisse in der Umgebung.","تتعرف المستشعرات على العوائق في البيئة المحيطة."],
+["der Datenschutz","der","—","حماية البيانات","اسم","B2","التكنولوجيا","🔐","Datenschutz spielt bei digitalen Diensten eine wichtige Rolle.","تلعب حماية البيانات دوراً مهماً في الخدمات الرقمية."],
+["die Entwicklung","die","Entwicklungen","التطور","اسم","B1","التكنولوجيا","📈","Die technische Entwicklung geht schnell voran.","يتقدم التطور التقني بسرعة."],
+["die künstliche Intelligenz","die","—","الذكاء الاصطناعي","اسم","B2","التكنولوجيا","🤖","Künstliche Intelligenz kann Lernprozesse unterstützen.","يمكن للذكاء الاصطناعي دعم عمليات التعلم."],
+["die Nachricht","die","Nachrichten","الخبر / الرسالة","اسم","A2","الأخبار","📰","Die Nachricht wurde gestern veröffentlicht.","نُشر الخبر أمس."],
+["die Quelle","die","Quellen","المصدر","اسم","B1","الدراسة","🔎","Prüfen Sie die Quelle, bevor Sie die Information teilen.","تحقق من المصدر قبل مشاركة المعلومة."],
+["die Fähigkeit","die","Fähigkeiten","المهارة / القدرة","اسم","B1","الدراسة","🎯","Regelmäßiges Üben verbessert die sprachlichen Fähigkeiten.","يحسن التدريب المنتظم المهارات اللغوية."],
+["die Aussprache","die","—","النطق","اسم","A2","التعلم","🗣️","Eine klare Aussprache hilft beim Verstehen.","يساعد النطق الواضح على الفهم."],
+["der Wortschatz","der","Wortschätze","حصيلة المفردات","اسم","B1","التعلم","📚","Ein großer Wortschatz erleichtert das Lesen.","تسهل الحصيلة اللغوية الكبيرة القراءة."],
+["die Wiederholung","die","Wiederholungen","المراجعة / التكرار","اسم","A2","التعلم","🔁","Regelmäßige Wiederholung hilft beim Behalten.","تساعد المراجعة المنتظمة على الحفظ."],
+["die Bewerbung","die","Bewerbungen","طلب التوظيف","اسم","B1","العمل","📨","Die Bewerbung sollte vollständig und übersichtlich sein.","ينبغي أن يكون طلب التوظيف كاملاً ومنظماً."],
+["der Lebenslauf","der","Lebensläufe","السيرة الذاتية","اسم","B1","العمل","📑","Im Lebenslauf stehen Ausbildung und Berufserfahrung.","تتضمن السيرة الذاتية التعليم والخبرة المهنية."],
+["der Arbeitsplatz","der","Arbeitsplätze","مكان العمل","اسم","A2","العمل","🪑","Mein Arbeitsplatz ist gut ausgestattet.","مكان عملي مجهز جيداً."],
+["die Besprechung","die","Besprechungen","الاجتماع","اسم","B1","العمل","👥","Die Besprechung beginnt in zehn Minuten.","يبدأ الاجتماع بعد عشر دقائق."],
+["die Vereinbarung","die","Vereinbarungen","الاتفاق","اسم","B2","العمل","🤝","Wir halten uns an die Vereinbarung.","نلتزم بالاتفاق."],
+["das Ziel","das","Ziele","الهدف","اسم","A1","التعلم","🏁","Mein Ziel ist es, fließend Deutsch zu sprechen.","هدفي هو التحدث بالألمانية بطلاقة."],
+["die Gewohnheit","die","Gewohnheiten","العادة","اسم","B1","الحياة اليومية","📆","Eine gute Gewohnheit entsteht durch regelmäßige Wiederholung.","تتكون العادة الجيدة من خلال التكرار المنتظم."],
+["die Gelegenheit","die","Gelegenheiten","الفرصة","اسم","B1","الحياة اليومية","✨","Nutzen Sie jede Gelegenheit zum Sprechen.","استغل كل فرصة للتحدث."],
+["das Missverständnis","das","Missverständnisse","سوء الفهم","اسم","B1","التواصل","💬","Ein kurzes Nachfragen verhindert oft ein Missverständnis.","غالباً ما يمنع السؤال السريع حدوث سوء فهم."],
+["die Rückmeldung","die","Rückmeldungen","التغذية الراجعة / الرد","اسم","B1","العمل","📩","Vielen Dank für Ihre schnelle Rückmeldung.","شكراً على ردكم السريع."],
+["der Fortschritt","der","Fortschritte","التقدم","اسم","B1","التعلم","📊","Kleine Fortschritte motivieren zum Weiterlernen.","التقدم البسيط يحفز على مواصلة التعلم."],
+["die Herausforderung","die","Herausforderungen","التحدي","اسم","B2","الحياة اليومية","🧗","Jede Herausforderung bietet eine Lernmöglichkeit.","كل تحدٍ يوفر فرصة للتعلم."],
+["die Nachhaltigkeit","die","—","الاستدامة","اسم","C1","البيئة","🌱","Nachhaltigkeit sollte bei jeder Planung berücksichtigt werden.","ينبغي مراعاة الاستدامة في كل تخطيط."],
+["die Maßnahme","die","Maßnahmen","الإجراء / التدبير","اسم","B2","العمل","🧭","Die Maßnahme soll die Sicherheit verbessern.","يهدف الإجراء إلى تحسين السلامة."],
+["die Auswirkung","die","Auswirkungen","الأثر / التأثير","اسم","B2","الأخبار","🌐","Die Auswirkungen werden langfristig untersucht.","تُدرس الآثار على المدى الطويل."],
+["die Voraussetzung","die","Voraussetzungen","الشرط المسبق","اسم","B2","الدراسة","📌","Gute Sprachkenntnisse sind eine wichtige Voraussetzung.","المهارات اللغوية الجيدة شرط مهم."],
+["der Zusammenhang","der","Zusammenhänge","العلاقة / الترابط","اسم","C1","أكاديمي","🧩","Der Zusammenhang zwischen den Faktoren ist komplex.","العلاقة بين العوامل معقدة."],
+["die Erkenntnis","die","Erkenntnisse","النتيجة المعرفية / الاستنتاج","اسم","C1","أكاديمي","💡","Die Studie liefert neue Erkenntnisse.","تقدم الدراسة نتائج معرفية جديدة."],
+["zuverlässig","","","موثوق","صفة","B1","العمل","✅","Ein zuverlässiger Mitarbeiter hält seine Zusagen.","الموظف الموثوق يلتزم بوعوده."],
+["sorgfältig","","","بعناية / دقيق","صفة","B1","العمل","🔍","Bitte prüfen Sie alle Angaben sorgfältig.","يرجى مراجعة جميع البيانات بعناية."],
+["verfügbar","","","متاح","صفة","A2","الحياة اليومية","🟢","Das Zimmer ist ab Montag verfügbar.","الغرفة متاحة ابتداءً من يوم الاثنين."],
+["selbstständig","","","مستقل / بشكل مستقل","صفة","B1","العمل","🧑‍💼","Sie erledigt ihre Aufgaben selbstständig.","تنجز مهامها بشكل مستقل."],
+["umweltfreundlich","","","صديق للبيئة","صفة","B1","البيئة","🌿","Wir suchen umweltfreundliche Verkehrsmittel.","نبحث عن وسائل نقل صديقة للبيئة."],
+["vergleichen","","","يقارن","فعل","A2","التسوق","⚖️","Vergleichen Sie bitte die beiden Angebote.","يرجى مقارنة العرضين."],
+["überprüfen","","","يفحص / يتحقق من","فعل","A2","العمل","🔎","Der Techniker überprüft das System.","يفحص الفني النظام."],
+["vereinbaren","","","يتفق على / يحدد موعداً","فعل","B1","العمل","📅","Wir vereinbaren einen neuen Termin.","نحدد موعداً جديداً."],
+["sich bewerben","","","يتقدم لوظيفة / يقدّم طلباً","فعل","B1","العمل","📨","Ich bewerbe mich um einen Ausbildungsplatz.","أتقدم للحصول على مكان تدريب مهني."],
+["teilnehmen","","","يشارك","فعل","B1","الدراسة","🙋","Viele Lernende nehmen am Kurs teil.","يشارك كثير من المتعلمين في الدورة."],
+["berücksichtigen","","","يراعي / يأخذ في الاعتبار","فعل","B2","أكاديمي","📍","Wir müssen alle wichtigen Faktoren berücksichtigen.","يجب أن نأخذ كل العوامل المهمة في الاعتبار."],
+["ermöglichen","","","يتيح / يمكّن","فعل","B2","التكنولوجيا","🚪","Digitale Werkzeuge ermöglichen flexibles Lernen.","تتيح الأدوات الرقمية التعلم المرن."],
+["vermeiden","","","يتجنب","فعل","B2","الحياة اليومية","🚫","Klare Kommunikation hilft, Fehler zu vermeiden.","يساعد التواصل الواضح على تجنب الأخطاء."],
+["zunehmen","","","يزداد","فعل","B1","الأخبار","📈","Die Nachfrage nach Elektroautos nimmt zu.","يزداد الطلب على السيارات الكهربائية."],
+["beurteilen","","","يقيّم / يحكم على","فعل","C1","أكاديمي","⚖️","Die Ergebnisse müssen objektiv beurteilt werden.","يجب تقييم النتائج بموضوعية."],
+["infolgedessen","","","ونتيجة لذلك","ظرف","C1","أكاديمي","➡️","Die Kosten stiegen; infolgedessen wurde das Projekt angepasst.","ارتفعت التكاليف؛ ونتيجة لذلك عُدّل المشروع."]
+];
+const extraPhrases=[
+["Ich möchte gern einen Termin vereinbaren.","أود تحديد موعد.","A2","الصحة","طلب موعد بصيغة مهذبة.","📅"],
+["Seit wann haben Sie diese Beschwerden?","منذ متى تعاني هذه الأعراض؟","A2","الصحة","السؤال عن بداية الأعراض.","🩺"],
+["Ich habe seit zwei Tagen Halsschmerzen.","أعاني من ألم في الحلق منذ يومين.","A2","الصحة","seit + Dativ للمدة المستمرة.","🤒"],
+["Könnten Sie mir bitte erklären, wie ich das Medikament einnehmen soll?","هل يمكنك أن تشرح لي كيف ينبغي أن أتناول الدواء؟","B1","الصحة","سؤال مهذب مع جملة فرعية.","💊"],
+["Ich brauche eine Bescheinigung für meinen Arbeitgeber.","أحتاج إلى شهادة من أجل صاحب العمل.","B1","الصحة","für + Akkusativ.","📄"],
+["Wo befindet sich die nächste Apotheke?","أين تقع أقرب صيدلية؟","A1","الصحة","Wo للسؤال عن المكان.","💊"],
+["Ich würde gern einen Tisch für zwei Personen reservieren.","أود حجز طاولة لشخصين.","A2","المطاعم","würde gern للطلب المهذب.","🍽️"],
+["Könnte ich bitte die Speisekarte haben?","هل يمكنني الحصول على قائمة الطعام من فضلك؟","A2","المطاعم","Konjunktiv II للطلب.","📋"],
+["Für mich bitte ein stilles Wasser.","ماء غير غازي من فضلك.","A1","المطاعم","Für mich bitte لطلب الطعام والشراب.","🥤"],
+["Ist das Gericht vegetarisch?","هل هذا الطبق نباتي؟","A2","المطاعم","السؤال عن مكونات الطبق.","🥗"],
+["Die Rechnung bitte, wenn Sie so weit sind.","الفاتورة من فضلك عندما تكون مستعداً.","B1","المطاعم","صيغة مهذبة لطلب الحساب.","🧾"],
+["Können wir getrennt bezahlen?","هل يمكننا الدفع بشكل منفصل؟","A2","المطاعم","getrennt bezahlen تعبير شائع.","💳"],
+["Ich habe meinen Anschlusszug verpasst.","فاتني قطار المتابعة.","B1","السفر","Perfekt مع haben.","🚆"],
+["Wann fährt der letzte Bus ins Stadtzentrum?","متى تنطلق آخر حافلة إلى وسط المدينة؟","A2","السفر","السؤال عن موعد المغادرة.","🚌"],
+["Können Sie mir sagen, an welchem Gleis der Zug abfährt?","هل يمكنك إخباري من أي رصيف ينطلق القطار؟","B1","السفر","سؤال غير مباشر مع الفعل في النهاية.","🚉"],
+["Ich habe online eingecheckt, aber mein Gepäck ist noch nicht aufgegeben.","أتممت تسجيل الدخول عبر الإنترنت، لكنني لم أسلّم أمتعتي بعد.","B2","السفر","Perfekt وتعبير خاص بإجراءات المطار.","🧳"],
+["Das Hotel liegt nur fünf Minuten zu Fuß vom Bahnhof entfernt.","يقع الفندق على بعد خمس دقائق فقط سيراً على الأقدام من محطة القطار.","A2","السفر","entfernt لوصف المسافة.","🏨"],
+["Ich möchte mich über die Ausbildungsbedingungen informieren.","أود الاستفسار عن شروط التدريب المهني.","B1","العمل","sich informieren über + Akkusativ.","🧰"],
+["Welche Aufgaben gehören zu dieser Stelle?","ما المهام التي تتضمنها هذه الوظيفة؟","B1","العمل","gehören zu + Dativ.","💼"],
+["Ich kann mich schnell in neue Arbeitsabläufe einarbeiten.","يمكنني التأقلم بسرعة مع إجراءات العمل الجديدة.","B2","العمل","sich einarbeiten in + Akkusativ.","⚙️"],
+["Könnten Sie mir mitteilen, wann ich mit einer Antwort rechnen kann?","هل يمكنك إخباري متى يمكنني توقع الرد؟","B2","العمل","صياغة رسمية غير مباشرة.","📨"],
+["Ich habe meine Unterlagen bereits vollständig eingereicht.","قدمت مستنداتي كاملة بالفعل.","B1","العمل","Perfekt مع eingereicht.","📑"],
+["Während der Ausbildung lernt man sowohl in der Berufsschule als auch im Betrieb.","أثناء التدريب المهني يتعلم المرء في المدرسة المهنية وفي الشركة أيضاً.","B2","العمل","während وجملة عامة مع man.","🎓"],
+["Ich interessiere mich besonders für die Wartung moderner Fahrzeuge.","أنا مهتم بشكل خاص بصيانة المركبات الحديثة.","B1","السيارات","sich interessieren für + Akkusativ.","🚘"],
+["Die Fehlermeldung erscheint direkt nach dem Start des Motors.","تظهر رسالة الخطأ مباشرة بعد تشغيل المحرك.","B2","السيارات","nach + Dativ وGenitiv des Motors.","⚠️"],
+["Bevor wir das Ersatzteil austauschen, müssen wir die Ursache finden.","قبل أن نستبدل قطعة الغيار، يجب أن نجد السبب.","B2","السيارات","bevor تقدم جملة فرعية والفعل في نهايتها.","🔧"],
+["Der Reifendruck sollte regelmäßig kontrolliert werden.","ينبغي فحص ضغط الإطارات بانتظام.","B2","السيارات","Passiv مع Konjunktiv II.","🛞"],
+["Das Fahrzeug verbraucht weniger Energie als das ältere Modell.","تستهلك المركبة طاقة أقل من الطراز الأقدم.","A2","السيارات","مقارنة الصفات.","🔋"],
+["Die Diagnose hat einen Fehler im Bremssystem festgestellt.","كشف التشخيص عن عطل في نظام المكابح.","B2","السيارات","Perfekt مع feststellen.","🧑‍🔧"],
+["Die Werkstatt informiert den Kunden, sobald die Reparatur abgeschlossen ist.","تبلغ الورشة العميل بمجرد انتهاء الإصلاح.","B2","السيارات","sobald وجملة فرعية.","🛠️"],
+["Ich möchte wissen, ob das Ersatzteil noch heute geliefert werden kann.","أريد أن أعرف ما إذا كان يمكن تسليم قطعة الغيار اليوم.","B2","السيارات","ob لجملة سؤال غير مباشر.","📦"],
+["Die Kosten hängen vom Umfang der Reparatur ab.","تعتمد التكاليف على نطاق الإصلاح.","B1","السيارات","abhängen von + Dativ.","💶"],
+["Bei starkem Regen muss man besonders vorsichtig fahren.","عند هطول أمطار غزيرة يجب القيادة بحذر خاص.","A2","المواصلات","bei + Dativ.","🌧️"],
+["Bitte halten Sie ausreichend Abstand zum vorausfahrenden Fahrzeug.","يرجى ترك مسافة كافية عن المركبة التي أمامك.","B2","المواصلات","تعبير مروري رسمي.","🚗"],
+["Die neue Buslinie verbindet mehrere Stadtteile miteinander.","يربط خط الحافلات الجديد عدة أحياء ببعضها.","B1","المواصلات","verbinden + Akkusativ.","🚌"],
+["Die Fahrgäste wurden über die Änderung informiert.","تم إبلاغ الركاب بالتغيير.","B2","المواصلات","Präteritum Passiv.","📢"],
+["Wie kann man im Alltag Energie sparen?","كيف يمكن للمرء توفير الطاقة في الحياة اليومية؟","A2","البيئة","man للتعبير العام.","🌱"],
+["Wenn mehr Menschen öffentliche Verkehrsmittel nutzen, kann die Stadt den Verkehr entlasten.","إذا استخدم عدد أكبر من الناس وسائل النقل العام، يمكن للمدينة تخفيف الازدحام.","B2","البيئة","wenn وجملة شرطية.","🚋"],
+["Langfristig profitieren sowohl die Umwelt als auch die Bewohner davon.","على المدى الطويل تستفيد البيئة والسكان من ذلك.","C1","البيئة","sowohl ... als auch للموازنة.","🌍"],
+["Die Maßnahme soll dazu beitragen, die Luftqualität zu verbessern.","يهدف الإجراء إلى المساهمة في تحسين جودة الهواء.","B2","البيئة","dazu beitragen + zu + Infinitiv.","🍃"],
+["Ich habe die Nachricht gelesen, aber die Quelle noch nicht überprüft.","قرأت الخبر، لكنني لم أتحقق من المصدر بعد.","B1","الأخبار","Perfekt والنفي باستخدام noch nicht.","📰"],
+["Nach Angaben der Stadt beginnen die Vorbereitungen bereits in diesem Monat.","وفقاً لبيانات المدينة، تبدأ الاستعدادات بالفعل هذا الشهر.","B2","الأخبار","nach Angaben + Genitiv.","🏙️"],
+["Es ist noch unklar, wann der reguläre Betrieb aufgenommen wird.","لا يزال من غير الواضح متى سيبدأ التشغيل المنتظم.","C1","الأخبار","جملة غير شخصية مع wann.","❓"],
+["Die Beteiligten müssen zunächst die Ergebnisse der Testphase auswerten.","يجب على الأطراف المعنية أولاً تقييم نتائج مرحلة الاختبار.","C1","الأخبار","zunächst والفاعل الجمع.","📊"],
+["Ich lerne neue Wörter, indem ich sie in eigenen Sätzen benutze.","أتعلم كلمات جديدة من خلال استخدامها في جمل من تأليفي.","B1","الدراسة","indem لشرح الوسيلة.","📚"],
+["Könnten Sie diesen Satz bitte etwas langsamer sprechen?","هل يمكنك نطق هذه الجملة ببطء أكثر من فضلك؟","A1","الدراسة","bitten + Infinitiv.","🗣️"],
+["Ich schreibe mir unbekannte Ausdrücke in ein Notizbuch.","أدوّن التعبيرات غير المعروفة في دفتر ملاحظات.","A2","الدراسة","sich etwas aufschreiben.","✍️"],
+["Je häufiger man eine Sprache benutzt, desto sicherer wird man.","كلما استخدم المرء اللغة أكثر، ازدادت ثقته.","B2","الدراسة","je ... desto للمقارنة المتزايدة.","🔁"],
+["Die Lehrerin hat empfohlen, jeden Tag laut zu lesen.","نصحت المعلمة بالقراءة بصوت عالٍ كل يوم.","B1","الدراسة","empfehlen + zu + Infinitiv في هذا التركيب.","📖"],
+["Ich möchte meine Aussprache verbessern, ohne Angst vor Fehlern zu haben.","أريد تحسين نطقي دون الخوف من الأخطاء.","B2","الدراسة","ohne ... zu للتعبير عن المصاحبة المنفية.","🎧"],
+["Es ist sinnvoll, die wichtigsten Informationen zuerst zusammenzufassen.","من المفيد تلخيص أهم المعلومات أولاً.","B2","الدراسة","es ist sinnvoll + zu + Infinitiv.","📝"],
+["Die Ergebnisse zeigen, dass regelmäßiges Üben wirksam ist.","تظهر النتائج أن التدريب المنتظم فعال.","B1","الدراسة","dass وجملة فرعية.","📈"],
+["Ich habe mich entschieden, in Deutschland eine Ausbildung zu machen.","قررت الالتحاق بتدريب مهني في ألمانيا.","B1","الحياة في ألمانيا","sich entscheiden + zu + Infinitiv.","🇩🇪"],
+["Welche Dokumente brauche ich für die Anmeldung beim Bürgeramt?","ما المستندات التي أحتاجها للتسجيل في مكتب شؤون المواطنين؟","B1","الحياة في ألمانيا","brauchen + Akkusativ.","🏢"],
+["Man sollte wichtige Briefe und Verträge immer sorgfältig aufbewahren.","ينبغي الاحتفاظ بالخطابات والعقود المهمة بعناية دائماً.","B2","الحياة في ألمانيا","man sollte نصيحة عامة.","📁"],
+["Ich würde gern wissen, welche Möglichkeiten es für junge Auszubildende gibt.","أود معرفة الفرص المتاحة للمتدربين المهنيين الشباب.","B2","الحياة في ألمانيا","Konjunktiv II وسؤال غير مباشر.","🎓"],
+["Es kommt darauf an, welche Ziele man langfristig verfolgt.","يعتمد الأمر على الأهداف التي يسعى إليها المرء على المدى الطويل.","C1","النقاش","es kommt darauf an, جملة غير مباشرة.","🎯"],
+["Einerseits spart die neue Lösung Zeit, andererseits entstehen zusätzliche Kosten.","من ناحية توفر الحل الجديد الوقت، ومن ناحية أخرى تنشأ تكاليف إضافية.","B2","النقاش","einerseits ... andererseits.","⚖️"],
+["Ich stimme dir teilweise zu, sehe aber auch einige Nachteile.","أتفق معك جزئياً، لكنني أرى أيضاً بعض العيوب.","B2","النقاش","zustimmen + Dativ.","💬"],
+["Aus meiner Sicht sollte die Sicherheit Vorrang haben.","من وجهة نظري ينبغي أن تكون السلامة لها الأولوية.","B2","النقاش","aus meiner Sicht للتعبير عن الرأي.","🛡️"],
+["Es wäre hilfreich, wenn alle Beteiligten ihre Erfahrungen austauschen würden.","سيكون من المفيد لو تبادل جميع المشاركين خبراتهم.","C1","النقاش","Konjunktiv II في جملة افتراضية.","🤝"],
+["Die Frage lässt sich nur beantworten, wenn man mehrere Faktoren berücksichtigt.","لا يمكن الإجابة عن السؤال إلا إذا أخذ المرء عدة عوامل في الاعتبار.","C1","النقاش","sich lassen + Infinitiv؛ wenn لجملة شرطية.","🧠"]
+];
+
+const wordSet = new Set(words.map(item=>item.de.toLowerCase()));
+for (const row of extraWords) {
+ const [de,article,plural,ar,type,level,topic,visual,ex,exar] = row;
+ const key = de.toLowerCase();
+ if (wordSet.has(key)) continue;
+ wordSet.add(key);
+ words.push({de,article:article||undefined,plural:plural||undefined,ar,type,level,topic,visual,ex,exar});
+}
+const phraseSet = new Set(phrases.map(item=>item.de.toLowerCase()));
+for (const row of extraPhrases) {
+ const [de,ar,level,topic,rule,visual] = row;
+ const key = de.toLowerCase();
+ if (phraseSet.has(key)) continue;
+ phraseSet.add(key);
+ phrases.push({de,ar,level,topic,rule,visual});
+}
+
 const levels = [
 {code:"A0",name:"ما قبل المبتدئ",desc:"الأبجدية والأصوات والتحيات وأول جملة.",goal:"تتعرف إلى الحروف والأصوات وتستخدم عبارات قصيرة جداً."},
 {code:"A1",name:"مبتدئ",desc:"التعارف والأسرة والبيت والروتين اليومي.",goal:"تستطيع تقديم نفسك وفهم عبارات يومية مألوفة."},
@@ -323,9 +485,26 @@ const grammar = [
 {title:"Konjunktiv I",en:"النقل غير المباشر",level:"C1",desc:"نقل كلام الآخرين في سياق رسمي.",body:"يستخدم Konjunktiv I كثيراً في الصحافة واللغة الرسمية لنقل الأقوال دون تبنيها. تتحدد الصيغة بحسب الشخص والفعل.",table:[["المباشر","غير المباشر"],["Er sagt: „Ich bin müde.“","Er sagt, er sei müde."],["Sie sagt: „Ich habe Zeit.“","Sie sagt, sie habe Zeit."]],example:"Der Sprecher erklärte, die Lage sei stabil. — أوضح المتحدث أن الوضع مستقر."}
 ];
 const conversations=[
-{title:"التعارف لأول مرة · A1",lines:[["Anna","Hallo! Ich heiße Anna. Wie heißt du?","مرحباً! اسمي آنا. ما اسمك؟"],["Omar","Ich heiße Omar. Freut mich!","اسمي عمر. سعيد بلقائك!"],["Anna","Woher kommst du?","من أين أتيت؟"],["Omar","Ich komme aus Ägypten und lerne Deutsch.","أنا من مصر وأتعلم الألمانية."]]},
-{title:"في المقهى · A2",lines:[["Kellner","Guten Tag! Was möchten Sie bestellen?","مرحباً! ماذا تود أن تطلب؟"],["Gast","Ich hätte gern einen Kaffee und ein Stück Kuchen.","أود قهوة وقطعة كعك."],["Kellner","Möchten Sie sonst noch etwas?","هل تريد شيئاً آخر؟"],["Gast","Nein, danke. Das ist alles.","لا، شكراً. هذا كل شيء."]]},
-{title:"مقابلة عمل قصيرة · B1",lines:[["Personalchef","Warum möchten Sie bei uns arbeiten?","لماذا تريد العمل لدينا؟"],["Bewerber","Ich interessiere mich für Technik und arbeite gern im Team.","أنا مهتم بالتكنولوجيا وأحب العمل ضمن فريق."],["Personalchef","Welche Erfahrungen haben Sie bereits gesammelt?","ما الخبرات التي اكتسبتها بالفعل؟"],["Bewerber","Ich habe ein Praktikum gemacht und dabei viel gelernt.","قمت بتدريب عملي وتعلمت الكثير خلاله."]]}
+{topic:"التعارف والحياة اليومية",icon:"👋",title:"التعارف وبداية يوم جديد · A1",level:"A1",lines:[
+["Anna","Guten Morgen! Wie heißt du?","صباح الخير! ما اسمك؟"],["Omar","Guten Morgen! Ich heiße Omar. Und du?","صباح الخير! اسمي عمر، وأنتِ؟"],["Anna","Ich bin Anna. Woher kommst du?","أنا آنا. من أين أتيت؟"],["Omar","Ich komme aus Ägypten und wohne jetzt in Berlin.","أنا من مصر وأسكن الآن في برلين."],["Anna","Wie lange lernst du schon Deutsch?","منذ متى تتعلم الألمانية؟"],["Omar","Seit sechs Monaten. Ich übe jeden Tag ein bisschen.","منذ ستة أشهر. أتدرب قليلاً كل يوم."],["Anna","Was machst du gern in deiner Freizeit?","ماذا تحب أن تفعل في وقت فراغك؟"],["Omar","Ich lese gern und fahre am Wochenende Fahrrad.","أحب القراءة وركوب الدراجة في عطلة نهاية الأسبوع."]]},
+{topic:"العمل والتوظيف",icon:"💼",title:"الاستعداد لمقابلة عمل · B1",level:"B1",lines:[
+["Personalchefin","Guten Tag. Erzählen Sie bitte kurz etwas über sich.","نهارك سعيد. أخبرني باختصار عن نفسك من فضلك."],["Bewerber","Ich interessiere mich für Technik und arbeite gern praktisch.","أنا مهتم بالتقنية وأحب العمل العملي."],["Personalchefin","Warum haben Sie sich bei unserem Unternehmen beworben?","لماذا تقدمت للعمل في شركتنا؟"],["Bewerber","Ihr Unternehmen bietet eine gute Ausbildung und moderne Arbeitsplätze.","تقدم شركتكم تدريباً جيداً وأماكن عمل حديثة."],["Personalchefin","Wie gehen Sie mit schwierigen Aufgaben um?","كيف تتعامل مع المهام الصعبة؟"],["Bewerber","Ich teile die Aufgabe in kleine Schritte und frage nach, wenn etwas unklar ist.","أقسم المهمة إلى خطوات صغيرة وأسأل عندما يكون شيء غير واضح."],["Personalchefin","Können Sie im Team arbeiten?","هل تستطيع العمل ضمن فريق؟"],["Bewerber","Ja. Ich höre aufmerksam zu und übernehme Verantwortung.","نعم. أستمع بانتباه وأتحمل المسؤولية."],["Personalchefin","Haben Sie noch Fragen zur Ausbildung?","هل لديك أسئلة أخرى عن التدريب المهني؟"],["Bewerber","Ja. Wie sieht ein typischer Arbeitstag im ersten Ausbildungsjahr aus?","نعم. كيف يبدو يوم العمل المعتاد في السنة الأولى من التدريب؟"]]},
+{topic:"السيارات والصيانة",icon:"🚘",title:"زيارة ورشة السيارات · B1",level:"B1",lines:[
+["Kunde","Guten Morgen. Mein Auto macht seit gestern ein seltsames Geräusch.","صباح الخير. تصدر سيارتي صوتاً غريباً منذ أمس."],["Mechaniker","Wann hören Sie das Geräusch genau?","متى تسمع الصوت بالضبط؟"],["Kunde","Vor allem beim Bremsen und manchmal beim Anfahren.","خصوصاً عند الفرملة وأحياناً عند بدء الحركة."],["Mechaniker","Wir prüfen zuerst die Bremsen und anschließend den Motor.","سنفحص المكابح أولاً ثم المحرك."],["Kunde","Wie lange wird die Reparatur ungefähr dauern?","كم سيستغرق الإصلاح تقريباً؟"],["Mechaniker","Das kann ich nach der Diagnose genauer sagen.","يمكنني تحديد ذلك بدقة أكبر بعد التشخيص."],["Kunde","Bitte informieren Sie mich, bevor Sie zusätzliche Teile bestellen.","يرجى إبلاغي قبل طلب قطع غيار إضافية."],["Mechaniker","Natürlich. Wir rufen Sie an, sobald wir den Fehler gefunden haben.","بالطبع. سنتصل بك بمجرد أن نكتشف العطل."]]},
+{topic:"السفر والمواصلات",icon:"🧳",title:"في محطة القطار · A2",level:"A2",lines:[
+["Reisende","Entschuldigung, fährt dieser Zug nach Hamburg?","عذراً، هل يتجه هذا القطار إلى هامبورغ؟"],["Mitarbeiter","Ja, aber Sie müssen in Hannover umsteigen.","نعم، لكن عليك تغيير القطار في هانوفر."],["Reisende","Auf welchem Gleis fährt der Anschlusszug ab?","من أي رصيف ينطلق قطار المتابعة؟"],["Mitarbeiter","Von Gleis sieben. Sie haben zwölf Minuten Zeit.","من الرصيف السابع. لديك اثنتا عشرة دقيقة."],["Reisende","Vielen Dank. Ist der Zug normalerweise pünktlich?","شكراً جزيلاً. هل يكون القطار في الموعد عادة؟"],["Mitarbeiter","Meistens ja. Bitte achten Sie auf die Anzeige.","غالباً نعم. يرجى متابعة لوحة المعلومات."],["Reisende","Was soll ich machen, wenn ich den Anschluss verpasse?","ماذا أفعل إذا فاتني قطار المتابعة؟"],["Mitarbeiter","Wenden Sie sich bitte an den Informationsschalter.","يرجى التوجه إلى مكتب الاستعلامات."]]},
+{topic:"الصحة والطبيب",icon:"🩺",title:"حجز موعد عند الطبيب · A2",level:"A2",lines:[
+["Patient","Guten Tag. Ich möchte einen Termin vereinbaren.","نهارك سعيد. أريد تحديد موعد."],["Empfang","Haben Sie heute Beschwerden?","هل لديك أعراض اليوم؟"],["Patient","Ja, ich habe seit zwei Tagen Halsschmerzen und Husten.","نعم، أعاني من ألم في الحلق وسعال منذ يومين."],["Empfang","Haben Sie auch Fieber?","هل لديك حمى أيضاً؟"],["Patient","Nein, aber ich fühle mich sehr müde.","لا، لكنني أشعر بتعب شديد."],["Empfang","Wir können Ihnen morgen um zehn Uhr einen Termin anbieten.","يمكننا تحديد موعد لك غداً في العاشرة."],["Patient","Das passt gut. Muss ich meine Versicherungskarte mitbringen?","هذا مناسب. هل يجب أن أحضر بطاقة التأمين؟"],["Empfang","Ja, bitte bringen Sie Ihre Karte und, falls vorhanden, frühere Befunde mit.","نعم، يرجى إحضار البطاقة، وإذا كانت لديك نتائج فحوصات سابقة فأحضرها أيضاً."]]},
+{topic:"التكنولوجيا والذكاء الاصطناعي",icon:"🤖",title:"هل يساعد الذكاء الاصطناعي في الدراسة؟ · B2",level:"B2",lines:[
+["Lea","Nutzt du künstliche Intelligenz beim Lernen?","هل تستخدم الذكاء الاصطناعي في الدراسة؟"],["Karim","Ja, vor allem um schwierige Themen einfacher erklärt zu bekommen.","نعم، خصوصاً للحصول على شرح أبسط للموضوعات الصعبة."],["Lea","Findest du, dass man sich zu sehr darauf verlassen kann?","هل تعتقد أنه يمكن الاعتماد عليه أكثر من اللازم؟"],["Karim","Das hängt davon ab, wie man das Werkzeug verwendet.","يعتمد ذلك على كيفية استخدام الأداة."],["Lea","Man sollte Antworten prüfen und nicht alles ungefragt übernehmen.","ينبغي مراجعة الإجابات وعدم قبول كل شيء دون تفكير."],["Karim","Genau. KI kann unterstützen, aber das eigene Denken nicht ersetzen.","بالضبط. يمكن للذكاء الاصطناعي أن يساعد، لكنه لا يحل محل التفكير الشخصي."],["Lea","Außerdem muss man persönliche Daten schützen.","بالإضافة إلى ذلك يجب حماية البيانات."],["Karim","Deshalb braucht man klare Regeln und einen verantwortungsvollen Umgang.","لذلك نحتاج إلى قواعد واضحة واستخدام مسؤول."]]},
+{topic:"التسوق والخدمات",icon:"🛍️",title:"استبدال منتج في متجر · A2",level:"A2",lines:[
+["Kundin","Guten Tag. Ich habe diese Jacke gestern gekauft.","نهارك سعيد. اشتريت هذه السترة أمس."],["Verkäufer","Was ist das Problem?","ما المشكلة؟"],["Kundin","Die Größe ist leider zu klein. Haben Sie sie eine Nummer größer?","المقاس صغير للأسف. هل لديكم مقاس أكبر بدرجة؟"],["Verkäufer","Einen Moment bitte. Ich sehe im Lager nach.","لحظة من فضلك. سأتحقق من المخزن."],["Kundin","Kann ich die Jacke auch umtauschen, wenn sie nicht passt?","هل يمكنني استبدال السترة إذا لم تكن مناسبة؟"],["Verkäufer","Ja, mit dem Kassenbon ist das innerhalb von vierzehn Tagen möglich.","نعم، يمكن ذلك خلال أربعة عشر يوماً مع إيصال الشراء."]]},
+{topic:"الدراسة والجامعة",icon:"🎓",title:"اختيار دورة لغة · B1",level:"B1",lines:[
+["Mina","Ich möchte mein Deutsch verbessern. Welchen Kurs empfiehlst du?","أريد تحسين لغتي الألمانية. أي دورة تنصحني بها؟"],["Sara","Das hängt von deinem aktuellen Niveau und deinem Ziel ab.","يعتمد ذلك على مستواك الحالي وهدفك."],["Mina","Ich brauche Deutsch für eine Ausbildung in Deutschland.","أحتاج الألمانية من أجل تدريب مهني في ألمانيا."],["Sara","Dann solltest du alle vier Fertigkeiten regelmäßig üben.","إذن ينبغي أن تتدرب بانتظام على المهارات الأربع."],["Mina","Wie kann ich mein Hörverstehen verbessern?","كيف يمكنني تحسين فهم المسموع؟"],["Sara","Hör kurze Dialoge mehrmals und notiere neue Ausdrücke.","استمع إلى حوارات قصيرة عدة مرات وسجل التعبيرات الجديدة."],["Mina","Und was ist mit dem Sprechen?","وماذا عن التحدث؟"],["Sara","Sprich jeden Tag laut und versuche, echte Gespräche zu führen.","تحدث بصوت عالٍ كل يوم وحاول إجراء محادثات حقيقية."]]},
+{topic:"السكن والحياة في ألمانيا",icon:"🏠",title:"البحث عن شقة · B1",level:"B1",lines:[
+["Vermieter","Guten Tag. Interessieren Sie sich für die Wohnung?","نهارك سعيد. هل أنت مهتم بالشقة؟"],["Mieter","Ja. Wie hoch sind die monatlichen Nebenkosten?","نعم. كم تبلغ المصروفات الإضافية الشهرية؟"],["Vermieter","Die Nebenkosten betragen ungefähr zweihundert Euro.","تبلغ المصروفات الإضافية نحو مئتي يورو."],["Mieter","Ist die Wohnung möbliert und ab wann ist sie verfügbar?","هل الشقة مفروشة ومن أي موعد ستكون متاحة؟"],["Vermieter","Sie ist teilweise möbliert und ab dem ersten Februar frei.","هي مفروشة جزئياً ومتاحة من الأول من فبراير."],["Mieter","Welche Unterlagen benötigen Sie für die Bewerbung?","ما المستندات التي تحتاجونها للتقديم؟"],["Vermieter","Einen Einkommensnachweis und eine aktuelle Schufa-Auskunft.","إثبات دخل وتقرير ائتماني حديث."]]},
+{topic:"موضوع الساعة: سيارات الأجرة ذاتية القيادة",icon:"🚕",title:"Robotaxis in Berlin · B1/B2",level:"B2",lines:[
+["Mira","Hast du die Nachricht über die Robotaxis in Berlin gelesen?","هل قرأت الخبر عن سيارات الأجرة ذاتية القيادة في برلين؟"],["Samir","Ja. Verne, Pony.ai und Uber planen dort gemeinsame Tests.","نعم. تخطط شركات Verne وPony.ai وUber لإجراء اختبارات مشتركة هناك."],["Mira","Was bedeutet eigentlich ein Robotaxi?","ما المقصود بسيارة الأجرة ذاتية القيادة؟"],["Samir","Das ist ein Fahrzeug, das mithilfe von Sensoren und Software selbstständig fahren kann.","هي مركبة تستطيع القيادة بشكل مستقل بمساعدة المستشعرات والبرمجيات."],["Mira","Wann sollen die nicht-kommerziellen Tests beginnen?","متى من المقرر أن تبدأ الاختبارات غير التجارية؟"],["Samir","Laut der Ankündigung vom 23. Dezember werden sie für Anfang 2027 vorbereitet.","وفقاً للإعلان الصادر في 23 ديسمبر، يجري التحضير لها لتبدأ في أوائل 2027."],["Mira","Welche Fragen müssen vor einem regulären Betrieb geklärt werden?","ما الأسئلة التي يجب حسمها قبل التشغيل المنتظم؟"],["Samir","Vor allem Verkehrssicherheit, Datenschutz, Haftung und die Genehmigungen.","خصوصاً السلامة المرورية وحماية البيانات والمسؤولية القانونية والتصاريح."],["Mira","Könnten Robotaxis den öffentlichen Verkehr ersetzen?","هل يمكن لسيارات الأجرة الذاتية أن تحل محل النقل العام؟"],["Samir","Wahrscheinlich nicht vollständig. Sie könnten ihn ergänzen, wenn sie zuverlässig und bezahlbar sind.","على الأرجح ليس بالكامل. قد تكمله إذا كانت موثوقة ومناسبة التكلفة."],["Mira","Ich finde, dass die Tests transparent sein sollten.","أرى أن الاختبارات ينبغي أن تكون شفافة."],["Samir","Da stimme ich zu. Die Ergebnisse müssen sorgfältig ausgewertet werden.","أتفق معك. يجب تقييم النتائج بعناية."]]}
 ];
 let state=loadState();
 function loadState(){try{return Object.assign({favorites:[],review:{},done:[],dark:false,quizBest:0,level:"A0"},JSON.parse(localStorage.getItem("deutschAkademieState")||"{}"))}catch(e){return {favorites:[],review:{},done:[],dark:false,quizBest:0,level:"A0"}}}
